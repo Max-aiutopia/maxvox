@@ -1,12 +1,14 @@
-# 語音輸入試用版（Mac）
+# MaxVox（Mac）
 
-這裡只放安裝檔和自動更新用的檔案，沒有程式碼。
+這裡只放 MaxVox 的安裝檔和自動更新用的檔案，沒有程式碼。
 
 按住一個鍵說話，放開就把文字打進游標所在的地方。辨識在你自己的 Mac 上跑，錄音不會上傳。
 
+介紹網站：https://max-aiutopia.github.io/maxvox/
+
 ## 下載
 
-[VoiceInputTrial.zip](https://github.com/Max-aiutopia/voice-input-releases/releases/latest/download/VoiceInputTrial.zip)（這個連結永遠是最新版）
+[MaxVox.zip](https://github.com/Max-aiutopia/maxvox/releases/latest/download/MaxVox.zip)（這個連結永遠是最新版）
 
 ## 需要
 
@@ -16,6 +18,6 @@
 
 ## 安裝
 
-1. 下載後點兩下解壓縮，把「語音輸入試用版」拖進「應用程式」資料夾。
+1. 下載後點兩下解壓縮，把「MaxVox」拖進「應用程式」資料夾。
 2. 打開它，照「開始使用」頁的步驟：下載模型、允許麥克風、允許輔助使用。
 3. 之後有新版會跳出通知，照視窗的按鈕更新就好。也可以從選單列的圖示選「檢查更新…」。
