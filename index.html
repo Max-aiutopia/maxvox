@@ -154,6 +154,7 @@ h1, h2, h3, p, dt, dd, li, summary, figcaption { word-break: keep-all; overflow-
 /* 實際畫面 */
 .shots { margin-top: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
 .shot { margin: 0; }
+.shot-wide { margin-top: 48px; max-width: 900px; margin-inline: auto; }
 .shot a { display: block; border-radius: 12px; }
 .shot img { width: 100%; height: auto; border-radius: 12px; box-shadow: 0 2px 4px rgba(22,33,27,.10), 0 28px 50px -30px rgba(22, 33, 27, .55); background: #1E1E1E; }
 .shot figcaption { margin-top: 14px; font-size: 15px; color: var(--ink-2); }
@@ -282,7 +283,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
           </a>
           <a class="btn btn-ghost" href="#start">怎麼安裝</a>
         </div>
-        <p class="meta">版本 <b>1.0</b>（2026-12-24，147 MB）・需要 Apple 晶片 Mac（M1 以後）、<span class="nw">macOS 15</span> 以上、<span class="nw">約 3 GB</span> 空間</p>
+        <p class="meta">版本 <b>1.1</b>（2026-12-24，147 MB）・需要 Apple 晶片 Mac（M1 以後）、<span class="nw">macOS 15</span> 以上、<span class="nw">約 3 GB</span> 空間</p>
         <div class="phone-note only-touch">
           手機上沒辦法裝，這是 Mac 用的 app。請用 Mac 打開這個網址下載。
           <br><button type="button" data-copy>複製網址</button>
@@ -357,6 +358,28 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
     </div>
   </section>
 
+  <section class="section" id="meetings">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <h2>開會也能錄成逐字稿</h2>
+          <p class="intro">對方的聲音和你的麥克風都錄下來，錄完在自己的 Mac 上轉成逐字稿，能點時間重播、搜尋和匯出 Markdown。要整理重點，按一下，用自己的 Claude API 金鑰就好。</p>
+        </div>
+        <dl class="ledger">
+          <div><dt>怎麼開始</dt><dd>按 <kbd>⌃⌥M</kbd> 開始，再按一次結束<small>也可以在「會議」頁按「開始記錄會議」；不會自己開始錄</small></dd></div>
+          <div><dt>錄到什麼</dt><dd>對方的聲音和你的麥克風<small>Zoom、Google Meet、Teams、LINE 通話，只要從這台 Mac 出聲都錄得到；只錄聲音，不錄畫面</small></dd></div>
+          <div><dt>逐字稿</dt><dd>標「我」和「對方」<small>對方有好幾個人時都標成「對方」，不會分是誰</small></dd></div>
+          <div><dt>重點整理</dt><dd>選用，用自己的 Claude API 金鑰<small>整理出重點、決定、待辦和待確認；沒金鑰也能錄音和看逐字稿</small></dd></div>
+          <div><dt>先說一聲</dt><dd>App 不會通知對方<small>開始錄音前，記得自己先跟對方講</small></dd></div>
+        </dl>
+      </div>
+      <figure class="shot shot-wide">
+        <a href="assets/screens/meeting.webp" target="_blank" rel="noopener"><img src="assets/screens/meeting.webp" width="1040" height="760" loading="lazy" alt="「會議」頁：左邊是會議清單和開始記錄的按鈕，右邊是逐字稿，每一段標出時間和「我」或「對方」"></a>
+        <figcaption><b>會議</b>左邊清單，右邊逐字稿。示範用的會議，不是真的對話</figcaption>
+      </figure>
+    </div>
+  </section>
+
   <section class="section">
     <div class="wrap">
       <h2>實際畫面</h2>
@@ -409,7 +432,9 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/></svg><span>你的歷史紀錄、錄音和字典，全部都只存在你自己的 Mac 上。</span></li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg><span>預設情況下，語音辨識跟輕度整理都在本機跑，錄音完全不會離開你的電腦。</span></li>
         <li class="out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9H7Z"/></svg><span>只有你主動填入自己的 Groq 金鑰並開啟雲端備援，且本機超過<span class="nw">約 2 秒</span>還沒轉好時，<em>那一句的錄音才會送到 Groq（美國）辨識。</em></span></li>
-        <li class="out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h10"/><path d="M4 18h13"/></svg><span>只有你主動填入自己的 Claude API 金鑰，並選了中度或高度整理時，<em>辨識後的文字才會送給 Claude AI 整理。</em></span></li>
+        <li class="out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h10"/><path d="M4 18h13"/></svg><span>聽寫時，只有你主動填入自己的 Claude API 金鑰，並選了中度或高度整理，<em>辨識後的文字才會送給 Claude AI 整理。</em></span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19a6 6 0 0 1 12 0"/><path d="M17 7a4 4 0 0 1 0 6"/><path d="M19.5 4.5a8 8 0 0 1 0 11"/></svg><span>會議錄音和逐字稿都只留在你自己的 Mac 上，轉成文字也在本機跑。錄音可以設定保留 30 天、90 天、永久，或轉完就刪。</span></li>
+        <li class="out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h10"/><path d="M4 18h13"/></svg><span>只有你按下整理重點，或設成轉完自動整理時，<em>會議的文字逐字稿才會用你的金鑰送給 Claude，</em>錄音不會送。</span></li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg><span>App 每天檢查更新時，會連到 GitHub 讀取版本清單。</span></li>
       </ul>
     </div>
@@ -422,7 +447,9 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
         <details><summary>要錢嗎？</summary><p>目前免費下載使用。本機辨識和輕度整理都不用錢；如果你自己想接 Claude AI 做中高度整理（費用依用量付給 Anthropic），或接 Groq 做雲端備援（一小時錄音<span class="nw">約 US$0.04</span>），才需要自己申請金鑰並付費給他們。</p></details>
         <details><summary>我的 Mac 能不能用？</summary><p>需要 Apple 晶片的 Mac（M1 以後的機型，Intel 的 Mac 不行），系統要 <span class="nw">macOS 15</span> 以上，硬碟大約要有 3 GB 空間。記憶體建議 <span class="nw">16 GB</span>。</p></details>
         <details><summary>沒有網路可以用嗎？</summary><p>可以。第一次打開需要網路下載<span class="nw">約 1.6 GB</span> 的辨識模型，下載那一次就好，之後離線也能辨識。</p></details>
-        <details><summary>會不會把我的錄音傳出去？</summary><p>只要你不自己設定 Groq 雲端備援金鑰，錄音就完全不會離開你的 Mac。就算開了雲端備援，也只有電腦太忙、本機超過<span class="nw">約 2 秒</span>還沒轉好時，才會把那一句送去辨識。</p></details>
+        <details><summary>會不會把我的錄音傳出去？</summary><p>只要你不自己設定 Groq 雲端備援金鑰，錄音就完全不會離開你的 Mac。就算開了雲端備援，也只有電腦太忙、本機超過<span class="nw">約 2 秒</span>還沒轉好時，才會把那一句送去辨識。會議錄音不會送。</p></details>
+        <details><summary>可以錄 Zoom 或 Google Meet 嗎？</summary><p>可以。MaxVox 會同時錄這台 Mac 正在播的聲音和你的麥克風，所以 Zoom、Google Meet、Teams、LINE 通話，只要聲音從這台 Mac 出來都錄得到。第一次會跳出 macOS 的詢問，要按允許。它只錄聲音、不錄畫面，也不會通知對方正在錄音，開始前記得自己先跟對方說。</p></details>
+        <details><summary>會議的重點整理要錢嗎？</summary><p>錄音和轉逐字稿都在本機跑，不用錢，也不用金鑰。重點整理是選用的，會用你自己的 Claude API 金鑰把文字逐字稿送給 Claude，一小時的會議<span class="nw">約 US$0.05～0.1</span>，費用付給 Anthropic。預設是你在「摘要」按了才送，設定裡也可以改成轉完自動整理。</p></details>
         <details><summary>怎麼更新到最新版？</summary><p>App 每天會自己檢查一次，有新版會跳出視窗，按一下就能更新。你也可以隨時點選單列的圖示，選「檢查更新…」。</p></details>
         <details><summary>不想用了怎麼移除？</summary><p>把「應用程式」裡的「MaxVox」拖進垃圾桶就行。如果想連資料一起清掉，去 <code>~/Library/Application Support/MaxVox</code> 把整個資料夾刪掉。</p></details>
       </div>
@@ -433,6 +460,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
     <div class="wrap">
       <h2>版本紀錄</h2>
       <ol class="log">
+        <li><span class="ver">1.1<small>2026-12-24</small></span><p>新增會議記錄。按 ⌃⌥M，或在「會議」頁按「開始記錄會議」，對方的聲音和你的麥克風都會錄下來，錄完在你的 Mac 上轉成逐字稿，標出「我」和「對方」，可以點時間重播、搜尋、匯出 Markdown。貼上自己的 Claude API 金鑰，還能按一下整理重點。開始錄之前，記得先跟對方說。</p></li>
         <li><span class="ver">1.0<small>2026-12-24</small></span><p>MaxVox 第一版。講很長一段話再交給 AI 整理時，會等它整理完，不會中途放棄、只貼上沒整理的版本。</p></li>
       </ol>
     </div>
@@ -447,7 +475,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
           免費下載
         </a>
       </div>
-      <p class="meta">版本 <b>1.0</b>・Apple 晶片 Mac（M1 以後）・<span class="nw">macOS 15</span> 以上</p>
+      <p class="meta">版本 <b>1.1</b>・Apple 晶片 Mac（M1 以後）・<span class="nw">macOS 15</span> 以上</p>
       <div class="phone-note only-touch">手機上沒辦法裝。請用 Mac 打開這個網址下載。<br><button type="button" data-copy>複製網址</button></div>
     </div>
   </section>
