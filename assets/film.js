@@ -2,6 +2,7 @@
    畫面由 site/_互動版/截圖工具/做備援畫面.sh 從 stage.js 畫出來，改了 3D 要重做。 */
 (() => {
 "use strict";
+const VER = document.currentScript && document.currentScript.src ? new URL(document.currentScript.src).search : "";   // build_site.py 加的版本號：更新後瀏覽器不會拿到舊檔
 const root = document.documentElement, old = document.getElementById("stage"), story = document.getElementById("story"); if (!old || root.classList.contains("film")) return;
 const canvas = old.cloneNode(false), pin = old.parentElement; old.replaceWith(canvas); canvas.style.opacity = "";
 const ctx = canvas.getContext("2d", { alpha: false });
@@ -16,7 +17,7 @@ let win = /Windows/.test(navigator.userAgent), W = 0, H = 0, dpr = 1, vh = 1, to
 function load(name) {
   const f = { c: [], blob: [], bmp: new Map(), busy: new Set(), got: 0, lastC: 0 };
   f.ready = (async () => {
-    const r = await fetch("assets/film/" + name + ".bin"); if (!r.ok) throw new Error(r.status);
+    const r = await fetch("assets/film/" + name + ".bin" + VER); if (!r.ok) throw new Error(r.status);
     const rd = r.body.getReader(); let buf = new Uint8Array(0), head = null, k = 0;
     for (;;) {
       const { done, value } = await rd.read();

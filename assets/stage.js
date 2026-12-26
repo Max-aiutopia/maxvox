@@ -2,13 +2,14 @@
    捲動位置 c（0～6）決定畫面；鍵盤和游標也能直接按鍵。 */
 (() => {
 "use strict";
+const VER = document.currentScript && document.currentScript.src ? new URL(document.currentScript.src).search : "";   // build_site.py 加的版本號：更新後瀏覽器不會拿到舊檔
 const canvas = document.getElementById("stage");
 if (!canvas) return;
 const story = document.getElementById("story"), pinEl = canvas.parentElement;
 const gl = canvas.getContext("webgl2", { antialias: true, alpha: false, powerPreference: "high-performance" });
 /* 瀏覽器沒有開 3D（例如 Chrome 關掉「圖形加速」）：改播預先畫好的連續畫面；連那個都載不到才用靜態圖 */
 let dead = false;
-const film = () => { if (dead) return; dead = true; const s = document.createElement("script"); s.src = "assets/film.js"; s.onerror = () => { document.documentElement.classList.remove("has-stage"); document.documentElement.classList.add("no-stage"); }; document.head.append(s); };
+const film = () => { if (dead) return; dead = true; const s = document.createElement("script"); s.src = "assets/film.js" + VER; s.onerror = () => { document.documentElement.classList.remove("has-stage"); document.documentElement.classList.add("no-stage"); }; document.head.append(s); };
 if (!gl) { film(); return; }
 
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("shot");
@@ -214,7 +215,7 @@ const quadVAO = gl.createVertexArray(); gl.bindVertexArray(quadVAO);
 gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); gl.bindVertexArray(null);
 
 /* ───────── 說話的人：Blender 整理過的模型（做法在 site/_互動版/人物/） ───────── */
-const asset = n => (window.MAXVOX_ASSETS || {})[n] || "assets/" + n;
+const asset = n => (window.MAXVOX_ASSETS || {})[n] || "assets/" + n + VER;
 let man = null;
 const texImage = async (url, internal, premul) => {
   const im = new Image(); im.decoding = "async"; im.src = url; await im.decode(); if (!window.__snap) await new Promise(requestAnimationFrame);
@@ -403,7 +404,7 @@ function render(c, T, dt) {
 
   /* 人：右手食指按著說話鍵，放開時兩手抬起來讓鍵盤跳；講話時嘴巴會動 */
   const talk = (ss(2.0, 2.2, c) * (1 - ss(2.98, 3.06, c)) + ss(4.1, 4.2, c) * (1 - ss(4.9, 5.0, c))) * (still ? .8 : 1), mo = talk * voice(T);
-  const here = ss(1.8, 2.06, c) * (1 - ss(4.66, 4.84, c)); let mouth = [1, 15, 9], bones = null;   // 第二幕淡入，會議錄完就退場
+  const here = ss(2.0, 2.2, c) * (1 - ss(4.66, 4.84, c)); let mouth = [1, 15, 9], bones = null;   // 第二幕淡入，會議錄完就退場
   if (man && here > 0) {
     const up = ss(2.98, 3.12, c) * 1.9 + ss(3.05, 3.4, c) * 1.6 - ss(3.7, 4.05, c) * 3.3, at = [hotP[0] - man.tipR[0], .9 - man.tipR[1], hotP[2] - .05 - man.tipR[2]];
     const lift = (tip, el, dy) => Math.asin(clamp(dy / Math.hypot(tip[1] - el[1], tip[2] - el[2]), -.5, .7));   // 手肘轉多少，指尖才會到那個高度
