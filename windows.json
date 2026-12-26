@@ -1,7 +1,7 @@
 {
-  "version": "1.0.0",
-  "url": "https://github.com/Max-aiutopia/maxvox/releases/download/windows-v1.0.0/MaxVox-Setup-1.0.0.exe",
-  "size": 134025216,
-  "sha256": "adbafd0c28137737c05522f40d982aa567bc6fb02a1f9fc85eba864691f48163",
-  "notes": ""
+  "version": "1.2.0",
+  "url": "https://github.com/Max-aiutopia/maxvox/releases/download/windows-v1.2.0/MaxVox-Setup-1.2.0.exe",
+  "size": 134146048,
+  "sha256": "a413ab284485e790f2cb79825f131ac77138815455c52e56edd52544d04da842",
+  "notes": "新增會議記錄。按 Alt+Shift+M，或在「會議」頁按「開始記錄會議」，電腦播的聲音和你的麥克風都會錄下來，錄完在你的電腦上轉成逐字稿，標出「我」和「對方」，可以點時間重播、搜尋、匯出 Markdown。開始錄之前，記得先跟對方說。更新後第一次打開，會請你選「用 Google 登入」或「訪客模式」，登入不用錢。沒登入時，中度和高度整理會先改用輕度，會議重點整理不能用，文字紀錄只看得到最新 3 則；舊的不會刪，登入就全部出現。左下角多了「寫回饋」，登入後可以直接回報問題、看回覆。"
 }
