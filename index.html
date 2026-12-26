@@ -270,7 +270,6 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
       <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22"><rect x="12.5" y="6" width="7" height="12" rx="3.5" fill="currentColor"/><path d="M9.5 14.5a6.5 6.5 0 0 0 13 0M16 21v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
       MaxVox<small>Mac・Windows</small>
     </a>
-    <a class="btn top-cta" data-get href="https://github.com/Max-aiutopia/maxvox/releases/latest/download/MaxVox.zip">下載 Mac 版</a>
   </div>
 </header>
 
@@ -534,13 +533,10 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
 
 <script>
 (() => {
-  // 用 Windows 看的話，右上角的下載鈕和示範的按鍵換成 Windows 的
+  // 用 Windows 看的話，示範的按鍵換成 Windows 的
   const windows = /Windows/.test(navigator.userAgent);
   const HOLD = windows ? "ControlRight" : "AltRight";
   if (windows) {
-    const get = document.querySelector("[data-get]");
-    get.href = "https://github.com/Max-aiutopia/maxvox/releases/download/windows-v1.2.0/MaxVox-Setup-1.2.0.exe";
-    get.textContent = "下載 Windows 版";
     document.getElementById("key-glyph").textContent = "⌃";
     document.getElementById("key-legend").textContent = "Ctrl";
     document.getElementById("key-where").textContent = "在 Windows 上";
