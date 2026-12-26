@@ -261,44 +261,256 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
 .feedback-lead { margin-top: 18px; max-width: 40em; color: var(--ink-2); }
 .feedback-btn { padding-left: 24px; }
 </style>
+<style>
+/* ── 互動版：左側目錄、3D 舞台、資料夾 ── */
+:root { --side: 236px; --bar: 56px; }
+html { scroll-padding-top: 24px; }
+body { overflow-x: clip; }
+
+/* 目錄 */
+.dir { position: fixed; inset: 0 auto 0 0; width: var(--side); z-index: 20; display: flex; flex-direction: column; padding: 22px 16px 18px 22px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; color: var(--ink); transition: color 200ms ease; }
+.dir .brand { font-size: 19px; padding: 2px 0 20px; color: inherit; }
+.dir .brand-mark { flex: none; }
+.dir .brand small { display: none; }
+.shelf { border-bottom: 1.5px solid var(--grid-strong); padding: 0 0 6px; margin-bottom: 12px; transition: border-color 200ms ease; }
+.shelf summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 9px; padding: 6px 4px; border-radius: 6px; font-weight: 700; font-size: 15px; line-height: 1.5; }
+.shelf summary::-webkit-details-marker { display: none; }
+.shelf summary svg { width: 20px; height: 20px; flex: none; fill: rgba(47, 122, 87, .14); stroke: var(--green); stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+.shelf .lid { transform-origin: 12px 20px; transition: transform 260ms var(--ease-out); }
+.shelf[open] .lid { transform: skewX(-14deg) scaleY(.82); }
+.shelf ul { list-style: none; margin: 0 0 4px; padding: 0 0 0 13px; }
+.shelf li a { display: block; position: relative; padding: 5px 8px 5px 18px; font-size: 14px; line-height: 1.55; text-decoration: none; color: var(--ink-2); border-radius: 6px; transition: color 160ms ease, background-color 160ms ease; }
+.shelf li a::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: var(--grid-strong); }
+.shelf li:last-child a::before { bottom: 50%; }
+.shelf li a::after { content: ""; position: absolute; left: 0; top: 50%; width: 10px; height: 1px; background: var(--grid-strong); }
+.shelf li a:hover { color: var(--ink); background: rgba(47, 122, 87, .08); }
+.shelf li a[aria-current] { color: var(--green-deep); font-weight: 700; }
+.shelf li a[aria-current]::after { height: 7px; width: 7px; border-radius: 50%; margin-top: -3px; left: 3px; background: var(--green); }
+.dir.on-dark { color: var(--on-green); }
+.dir.on-dark .brand-mark { border-color: var(--on-green-2); color: var(--on-green); }
+.dir.on-dark .shelf { border-color: rgba(196, 218, 205, .4); }
+.dir.on-dark .shelf summary svg { stroke: var(--on-green-2); fill: rgba(196, 218, 205, .14); }
+.dir.on-dark .shelf li a { color: var(--on-green-2); }
+.dir.on-dark .shelf li a::before, .dir.on-dark .shelf li a:not([aria-current])::after { background: rgba(196, 218, 205, .4); }
+.dir.on-dark .shelf li a:hover, .dir.on-dark .shelf li a[aria-current] { color: #fff; background: rgba(242, 246, 239, .08); }
+.dir.on-dark .shelf li a[aria-current]::after { background: #7FD0A5; }
+.dir.on-dark :focus-visible { outline-color: var(--on-green); }
+.bar, .veil { display: none; }
+
+
+/* 舞台 */
+#story { position: relative; }
+.pin { position: sticky; top: 0; height: 100vh; height: 100svh; margin-bottom: -100vh; margin-bottom: -100svh; overflow: hidden; background: var(--paper); }
+.night .pin { background: #0D2219; }
+/* 字後面的底：從左邊（直的畫面從下面）淡出，字壓在 3D 上也看得清楚 */
+.pin::before, .pin::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; --e: calc(var(--side) + clamp(28px, 4vw, 76px) + min(29vw, 460px)); background: linear-gradient(90deg, rgba(250, 251, 246, .94) calc(var(--e) - 150px), rgba(250, 251, 246, 0) calc(var(--e) + 70px)); opacity: calc(1 - var(--n, 0)); }
+.pin::after { background: linear-gradient(90deg, rgba(13, 34, 25, .94) calc(var(--e) - 150px), rgba(13, 34, 25, 0) calc(var(--e) + 70px)); opacity: var(--n, 0); }
+#stage { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; transition: opacity 160ms ease; }
+.beat { position: relative; height: 190vh; pointer-events: none; }
+.beat.one { height: 170vh; }
+.beat .at { position: absolute; top: 45vh; }
+.beat.one .at { top: 0; }
+.cue { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; align-items: center; padding: 0 0 0 calc(var(--side) + clamp(28px, 4vw, 76px)); }
+.cue > div { width: min(29vw, 460px); pointer-events: auto; }
+.cue h1 { font-size: clamp(42px, 4.1vw, 65px); line-height: 1.16; letter-spacing: 0; }
+.cue h1 span { display: block; white-space: nowrap; }
+.cue h2 { font-size: clamp(38px, 4.1vw, 65px); line-height: 1.18; }
+.cue h2 span { display: block; white-space: nowrap; }
+.cue p.say2 { margin-top: 20px; font-size: 18px; color: var(--ink-2); max-width: 21em; }
+.cue .actions { margin-top: 28px; }
+.cue .meta { margin-top: 18px; line-height: 1.7; }
+.dark h2 { color: #F6F9F3; } .dark p.say2 { color: #CFE0D5; } .dark kbd { background: rgba(242,246,239,.1); color: #fff; border-color: rgba(242,246,239,.4); }
+.cue .levels { margin-top: 24px; }
+.cue .levels button { padding: 10px 18px; font-size: 15px; }
+.go { position: absolute; left: calc(var(--side) + clamp(28px, 4vw, 76px)); bottom: 26px; display: flex; gap: 20px; align-items: center; font-size: 14px; color: var(--ink-2); pointer-events: auto; }
+.go i { width: 1px; height: 34px; background: linear-gradient(var(--green), var(--green)) 0 0 / 1px 12px no-repeat var(--grid); animation: drip 1.8s var(--ease-in-out) infinite; }
+@keyframes drip { from { background-position: 0 -12px; } to { background-position: 0 34px; } }
+.cue > .go { width: auto; right: 20px; }
+.poster { display: none; }
+
+@media (hover: none) and (pointer: coarse) { .cue .meta.on-desk { display: none; } }
+
+/* 沒有 WebGL：用靜態圖 */
+.no-stage .pin { display: none; }
+.no-stage .beat, .no-stage .beat.one { height: auto; padding: 72px 0; pointer-events: auto; }
+.no-stage .beat .at { top: 0; }
+.no-stage .cue { position: static; height: auto; gap: 40px; flex-wrap: wrap; padding-right: 32px; }
+.no-stage .beat.one .cue, .no-stage .cue { padding-top: 0; padding-bottom: 0; }
+.no-stage .cue > div { width: min(100%, 460px); }
+.no-stage .poster { display: block; flex: 1 1 420px; min-width: 0; width: 420px; height: auto; border-radius: 6px; }
+.no-stage .beat.dark { background: #0D2219; }
+.no-stage .go { display: none; }
+
+/* 資料夾 */
+.folder > .tab + * { scroll-margin-top: 58px; }
+.cabinet { position: relative; z-index: 1; padding: 40px 0 0 var(--side); background: var(--paper); }
+.folder { position: relative; margin: 64px clamp(20px, 3vw, 48px) 0 clamp(20px, 3vw, 48px); padding-bottom: 72px; background: var(--sheet); border: 1.5px solid var(--grid-strong); border-radius: 0 14px 0 0; box-shadow: 0 -18px 40px -34px rgba(22, 33, 27, .6); }
+.folder + .folder { margin-top: 0; }
+.folder > .tab { position: absolute; left: -1.5px; bottom: 100%; display: flex; align-items: center; height: 46px; margin-bottom: -1.5px; padding: 0 26px; font-size: 20px; background: var(--sheet); border: 1.5px solid var(--grid-strong); border-bottom: 0; border-radius: 12px 12px 0 0; }
+.folder:nth-of-type(2) > .tab { left: 22%; } .folder:nth-of-type(3) > .tab { left: 44%; }
+.folder:nth-of-type(3) > .tab { background: var(--green-deep); color: var(--on-green); border-color: var(--green-deep); }
+.folder .wrap { width: auto; margin: 0; padding: 0 clamp(20px, 4vw, 64px); }
+.folder .section { padding: 64px 0; border-top: 1px solid var(--grid); }
+.folder .section:first-of-type { border-top: 0; }
+.folder .section h2 { font-size: clamp(27px, 2.7vw, 38px); }
+.folder .section:last-child { padding-bottom: 0; }
+.folder .ledger, .folder .proof, .folder .row { background: var(--paper); }
+.folder .split { gap: 48px; }
+.folder .proof .from { font-size: 18px; } .folder .proof .to { font-size: 21px; }
+.folder .privacy { margin: 0; padding: 64px 0; }
+.folder .hero { padding: 64px 0; }
+.folder .hero .wrap { gap: 48px; }
+.folder .demo { background: var(--paper); }
+.shot a { transition: transform 300ms var(--ease-out); }
+@media (hover: hover) { .shot a:hover { transform: translateY(-4px); } }
+.close { background: var(--paper); border-top: 0; }
+footer { padding-left: var(--side); }
+footer .wrap { width: auto; margin: 0; padding: 0 clamp(20px, 3vw, 48px); }
+
+@media (max-width: 1300px) and (min-width: 1100px) { .folder .split, .folder .hero .wrap { grid-template-columns: 1fr; } .folder .features { grid-template-columns: 1fr; } }
+
+@media (max-width: 1099px) {
+  html { scroll-padding-top: calc(var(--bar) + 18px); }
+  .bar { position: fixed; inset: 0 0 auto; height: var(--bar); z-index: 15; display: flex; align-items: center; gap: 10px; padding: 0 16px 0 10px; color: var(--ink); transition: color 300ms ease, background-color 300ms ease; }
+  .bar .brand { font-size: 18px; color: inherit; }
+  .bar .brand small { display: none; }
+  .bar.solid { background: rgba(250, 251, 246, .94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--grid); }
+  .bar.on-dark { color: var(--on-green); } .bar.on-dark .brand-mark { color: var(--on-green); border-color: var(--on-green-2); }
+  .menu { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border: 0; background: none; color: inherit; font: 700 16px/1 var(--body); cursor: pointer; border-radius: 8px; }
+  .menu svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+  .dir { width: min(300px, 84vw); background: var(--paper); color: var(--ink) !important; box-shadow: 0 0 60px rgba(22, 33, 27, .35); transform: translateX(-104%); visibility: hidden; transition: transform 320ms var(--ease-out), visibility 0s 320ms; }
+  .dir.open { transform: none; visibility: visible; transition: transform 320ms var(--ease-out); }
+  .shelf summary { font-size: 16px; padding: 8px 4px; } .shelf li a { font-size: 15px; padding-block: 8px; }
+  .veil { display: block; position: fixed; inset: 0; z-index: 19; background: rgba(13, 34, 25, .45); opacity: 0; pointer-events: none; transition: opacity 240ms ease; }
+  .dir.open + .veil { opacity: 1; pointer-events: auto; }
+  .cabinet, footer { padding-left: 0; }
+  .cue { padding-left: clamp(20px, 5vw, 56px); }
+  .go { left: clamp(20px, 5vw, 56px); }
+  .cue > div { width: min(36vw, 400px); }
+  .pin::before, .pin::after { --e: calc(clamp(20px, 5vw, 56px) + min(36vw, 400px)); }
+  .folder .hero .wrap { grid-template-columns: 1fr; }
+}
+/* 直的畫面：3D 在上、字在下 */
+@media (max-width: 1099px) and (max-aspect-ratio: 1/1) {
+  .cue { align-items: flex-end; padding: 0 20px 34px; }
+  .pin::before { background: linear-gradient(0deg, rgba(250, 251, 246, .96) 38%, rgba(250, 251, 246, 0) 56%); } .pin::after { background: linear-gradient(0deg, rgba(13, 34, 25, .96) 34%, rgba(13, 34, 25, 0) 52%); }
+  .cue > div { width: min(100%, 560px); }
+  .cue h1 { font-size: clamp(34px, 9.6vw, 64px); } .cue h2 { font-size: clamp(28px, 7.8vw, 52px); }
+  .cue p.say2 { margin-top: 12px; font-size: 16px; line-height: 1.7; max-width: 26em; }
+  .cue .actions { margin-top: 18px; gap: 10px; } .cue .btn { font-size: 16px; padding: 14px 18px 14px 15px; }
+  .cue .meta { margin-top: 12px; font-size: 13px; }
+  .beat.one .cue { padding-bottom: 88px; }
+  .go { bottom: 16px; left: 20px; gap: 14px; } .go i { height: 24px; }
+}
+@media (max-width: 640px) {
+  .folder { margin-inline: 0; border-inline: 0; border-radius: 0; padding-bottom: 48px; }
+  .folder > .tab { font-size: 17px; height: 42px; padding: 0 18px; border-inline: 1.5px solid var(--grid-strong); }
+  .folder:nth-of-type(1) > .tab { left: 12px; } .folder:nth-of-type(2) > .tab { left: 32%; } .folder:nth-of-type(3) > .tab { left: auto; right: 12px; }
+  .folder .wrap { padding: 0 16px; } .folder .section, .folder .privacy, .folder .hero { padding-block: 48px; }
+}
+@media (prefers-reduced-motion: reduce) { .go i { animation: none; } .dir, .dir.open, .veil, .shelf .lid, .shot a { transition: none; } }
+</style>
 </head>
 <body>
+<div class="bar" id="bar">
+  <button type="button" class="menu" id="menu" aria-expanded="false" aria-controls="dir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V6.5A1.5 1.5 0 0 1 4.500 5h4.300l2 2.500h8.700A1.500 1.500 0 0 1 21 9v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/><path d="M3 19.200 5 11h18l-2.200 9H4"/></svg>目錄</button>
+  <a class="brand" href="#s1" aria-label="MaxVox，回到最上面"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22"><rect x="12.5" y="6" width="7" height="12" rx="3.5" fill="currentColor"/><path d="M9.5 14.5a6.5 6.5 0 0 0 13 0M16 21v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>MaxVox</a>
+</div>
+<nav class="dir" id="dir" aria-label="目錄">
+  <a class="brand" href="#s1" aria-label="MaxVox，回到最上面"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22"><rect x="12.5" y="6" width="7" height="12" rx="3.5" fill="currentColor"/><path d="M9.5 14.5a6.5 6.5 0 0 0 13 0M16 21v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>MaxVox</a>
+  <details class="shelf" open><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V6.5A1.5 1.5 0 0 1 4.500 5h4.300l2 2.500h8.700A1.500 1.500 0 0 1 21 9v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/><path class="lid" d="M3 19.200 5 11h18l-2.200 9H4"/></svg>看它怎麼運作</summary><ul><li><a href="#s1">鍵盤</a></li><li><a href="#s2">按住一個鍵</a></li><li><a href="#s3">開口說話</a></li><li><a href="#s4">放開就貼上</a></li><li><a href="#s5">開會整場錄下來</a></li><li><a href="#s6">存在自己的電腦</a></li></ul></details>
+  <details class="shelf" open><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V6.5A1.5 1.5 0 0 1 4.500 5h4.300l2 2.500h8.700A1.500 1.500 0 0 1 21 9v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/><path class="lid" d="M3 19.200 5 11h18l-2.200 9H4"/></svg>開始使用</summary><ul><li><a href="#start">自己按一次看看</a></li><li><a href="#download">下載</a></li><li><a href="#steps">三步驟</a></li><li><a href="guide.html">使用導覽</a></li></ul></details>
+  <details class="shelf" open><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V6.5A1.5 1.5 0 0 1 4.500 5h4.300l2 2.500h8.700A1.500 1.500 0 0 1 21 9v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/><path class="lid" d="M3 19.200 5 11h18l-2.200 9H4"/></svg>功能</summary><ul><li><a href="#local">在自己的電腦上辨識</a></li><li><a href="#zhtw">台灣的繁體中文</a></li><li><a href="#meetings">會議記錄</a></li><li><a href="#screens">實際畫面</a></li><li><a href="#more">還能做這些</a></li></ul></details>
+  <details class="shelf" open><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V6.5A1.5 1.5 0 0 1 4.500 5h4.300l2 2.500h8.700A1.500 1.500 0 0 1 21 9v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/><path class="lid" d="M3 19.200 5 11h18l-2.200 9H4"/></svg>隱私與問題</summary><ul><li><a href="#privacy">隱私</a></li><li><a href="#faq">常見問題</a></li><li><a href="#feedback">問題回饋</a></li><li><a href="#changelog">版本紀錄</a></li></ul></details>
+</nav>
+<div class="veil" id="veil"></div>
 
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="MaxVox">
-      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22"><rect x="12.5" y="6" width="7" height="12" rx="3.5" fill="currentColor"/><path d="M9.5 14.5a6.5 6.5 0 0 0 13 0M16 21v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
-      MaxVox<small>Mac・Windows</small>
-    </a>
-  </div>
-</header>
-
-<main id="top">
-  <section class="hero">
-    <div class="wrap">
-      <div>
-        <h1>按住說話，<span class="br">放開就貼上文字</span></h1>
-        <p class="lede">在你自己的電腦上跑，錄音不上傳。回 LINE、寫信、記筆記，能打字的地方都能用。</p>
-        <div class="actions">
-          <a class="btn" href="https://github.com/Max-aiutopia/maxvox/releases/latest/download/MaxVox.zip">
+<main>
+  <section id="story" aria-label="MaxVox 怎麼運作">
+    <div class="pin"><canvas id="stage" aria-hidden="true"></canvas></div>
+    <div class="beat one">
+      <span class="at" id="s1"></span>
+      <div class="cue">
+        <div>
+          <h1><span>按住說話，</span><span>放開就貼上文字</span></h1>
+          <p class="say2">辨識在你自己的電腦上跑，錄音不會上傳。<span class="nw">回 LINE、</span>寫信、記筆記，能打字的地方都能用。</p>
+          <div class="actions"><a class="btn" href="https://github.com/Max-aiutopia/maxvox/releases/latest/download/MaxVox.zip">
             <svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
             下載 Mac 版
-          </a>
-          <a class="btn" href="https://github.com/Max-aiutopia/maxvox/releases/download/windows-v1.2.0/MaxVox-Setup-1.2.0.exe">
+          </a><a class="btn" href="https://github.com/Max-aiutopia/maxvox/releases/download/windows-v1.2.0/MaxVox-Setup-1.2.0.exe">
             <svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
             下載 Windows 版
-          </a>
-          <a class="btn btn-ghost" href="guide.html">下載好之後怎麼用</a>
+          </a></div>
+          <p class="meta only-touch">手機上沒辦法裝，請用 Mac 或 Windows 電腦打開這個網址。</p>
+          <p class="meta on-desk">Mac <b>1.2</b>：<span class="nw">M1 以後</span>、<span class="nw">macOS 15 以上</span><br>Windows <b>1.2</b>：<span class="nw">64 位元 Windows 10、11</span></p>
         </div>
-        <p class="meta">Mac 版 <b>1.2</b>（2026-12-26，148 MB）・需要 Apple 晶片 Mac（M1 以後）、<span class="nw">macOS 15</span> 以上、<span class="nw">約 3 GB</span> 空間</p>
-        <p class="meta">Windows 版 <b>1.2</b>（2026-12-26，134 MB）・需要 64 位元 Windows 10 或 11、<span class="nw">約 5 GB</span> 空間，建議有 NVIDIA 顯示卡（<span class="nw">4 GB</span> 以上）</p>
-        <div class="phone-note only-touch">
-          手機上沒辦法裝，這是電腦用的 app。請用 Mac 或 Windows 電腦打開這個網址下載。
-          <br><button type="button" data-copy>複製網址</button>
-        </div>
+        <img class="poster" src="assets/poster/1.webp" width="1200" height="900" loading="lazy" alt="">
+      <div class="go"><i aria-hidden="true"></i><span>往下捲，或按按看鍵盤</span><a href="#start">跳過動畫</a></div>
       </div>
+    </div>
+    <div class="beat">
+      <span class="at" id="s2"></span>
+      <div class="cue">
+        <div>
+          <h2><span>按住</span><span>右邊那顆鍵</span></h2>
+          <p class="say2"><span class="nw">Mac 按右 option，</span><span class="nw">Windows 按右 Ctrl。</span>不用切視窗，游標留在原位，說話鍵能換。</p>
+          <div class="levels" role="group" aria-label="換成哪一種鍵盤"><button type="button" data-os="mac" aria-pressed="true">Mac</button><button type="button" data-os="win" aria-pressed="false">Windows</button></div>
+        </div>
+        <img class="poster" src="assets/poster/2.webp" width="1200" height="900" loading="lazy" alt="">
+      </div>
+    </div>
+    <div class="beat dark">
+      <span class="at" id="s3"></span>
+      <div class="cue">
+        <div>
+          <h2><span>照平常</span><span>講話就好</span></h2>
+          <p class="say2">像平常一樣自然開口就好，講錯了直接改口也沒關係，聲音全都留在這台電腦上辨識。</p>
+        </div>
+        <img class="poster" src="assets/poster/3.webp" width="1200" height="900" loading="lazy" alt="">
+      </div>
+    </div>
+    <div class="beat dark">
+      <span class="at" id="s4"></span>
+      <div class="cue">
+        <div>
+          <h2><span>放開鍵</span><span>就貼上</span></h2>
+          <p class="say2">放開就貼，通常半秒到一秒。開中度整理會自動拿掉贅字和改口，要登入並用自己的 Claude 金鑰。</p>
+        </div>
+        <img class="poster" src="assets/poster/4.webp" width="1200" height="900" loading="lazy" alt="">
+      </div>
+    </div>
+    <div class="beat dark">
+      <span class="at" id="s5"></span>
+      <div class="cue">
+        <div>
+          <h2><span>開會錄音</span><span>轉成逐字稿</span></h2>
+          <p class="say2">按 <kbd>⌃⌥M</kbd><span class="nw">（Windows：<kbd>Alt+Shift+M</kbd>），</span>錄雙方聲音，標出我和對方，開始前先跟對方說。</p>
+        </div>
+        <img class="poster" src="assets/poster/5.webp" width="1200" height="900" loading="lazy" alt="">
+      </div>
+    </div>
+    <div class="beat">
+      <span class="at" id="s6"></span>
+      <div class="cue">
+        <div>
+          <h2><span>紀錄留在</span><span>自己的電腦</span></h2>
+          <p class="say2">紀錄、錄音和字典都只存在你自己的電腦上。目前免費，Mac 和 Windows 都有。</p>
+        </div>
+        <img class="poster" src="assets/poster/6.webp" width="1200" height="900" loading="lazy" alt="">
+      </div>
+    </div>
+  </section>
 
-      <div class="demo" id="demo" data-state="idle">
+  <div class="cabinet">
+    <section class="folder">
+      <h2 class="tab">開始使用</h2>
+      <div class="hero" id="start">
+        <div class="wrap">
+          <div>
+            <h2 style="font-size:clamp(30px,3.2vw,46px)">自己按一次看看</h2>
+            <p class="lede">按住示範裡的那顆鍵當作在說話，放開看它怎麼把贅字和改口拿掉。輕度和中度可以切換比較。</p>
+          </div>
+<div class="demo" id="demo" data-state="idle">
         <div class="demo-head">
           <div class="levels" role="group" aria-label="整理程度">
             <button type="button" data-level="light" aria-pressed="false">輕度</button>
@@ -318,10 +530,46 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
         </div>
         <p class="demo-note">示範畫面。輕度在本機做、免費；中度要用你自己的 Claude API 金鑰。</p>
       </div>
+        </div>
+      </div>
+      <section class="section" id="download"><div class="wrap">
+        <h2>下載</h2>
+        <div class="actions"><a class="btn" href="https://github.com/Max-aiutopia/maxvox/releases/latest/download/MaxVox.zip">
+            <svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+            下載 Mac 版
+          </a><a class="btn" href="https://github.com/Max-aiutopia/maxvox/releases/download/windows-v1.2.0/MaxVox-Setup-1.2.0.exe">
+            <svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+            下載 Windows 版
+          </a><a class="btn btn-ghost" href="guide.html">下載好之後怎麼用</a></div>
+        <p class="meta">Mac 版 <b>1.2</b>（2026-12-26，148 MB）・需要 Apple 晶片 Mac（M1 以後）、<span class="nw">macOS 15</span> 以上、<span class="nw">約 3 GB</span> 空間</p>
+        <p class="meta">Windows 版 <b>1.2</b>（2026-12-26，134 MB）・需要 64 位元 Windows 10 或 11、<span class="nw">約 5 GB</span> 空間，建議有 NVIDIA 顯示卡（<span class="nw">4 GB</span> 以上）</p>
+        <div class="phone-note only-touch">
+          手機上沒辦法裝，這是電腦用的 app。請用 Mac 或 Windows 電腦打開這個網址下載。
+          <br><button type="button" data-copy>複製網址</button>
+        </div>
+      </div></section>
+      <section id="steps" class="section">
+    <div class="wrap">
+      <h2>三步驟開始用</h2>
+      <p class="intro">裝好之後，照<a href="guide.html">使用導覽</a>一步一步做，做完可以打勾。</p>
+      <h3 class="os">Mac</h3>
+      <ol class="steps">
+        <li><span class="num" aria-hidden="true">一</span><div><h3>下載並放進應用程式</h3><p>下載 zip 點兩下解壓縮，把「MaxVox」拖進「應用程式」資料夾。</p></div></li>
+        <li><span class="num" aria-hidden="true">二</span><div><h3>打開 App</h3><p>已經過 Apple 公證，點兩下就能開，macOS 只會問你一次確定要打開嗎。</p></div></li>
+        <li><span class="num" aria-hidden="true">三</span><div><h3>下載模型與開權限</h3><p>照著「開始使用」頁面的引導，選登入或<span class="nw">訪客模式，</span>下載模型、允許麥克風，並打開「輔助使用」（新版 macOS 叫「裝置控制和資料取用」）。</p></div></li>
+      </ol>
+      <h3 class="os">Windows</h3>
+      <ol class="steps">
+        <li><span class="num" aria-hidden="true">一</span><div><h3>下載並安裝</h3><p>打開下載的 MaxVox-Setup，按「安裝」。如果跳出藍色的「Windows 已保護您的電腦」，按「其他資訊」，再按「仍要執行」。</p></div></li>
+        <li><span class="num" aria-hidden="true">二</span><div><h3>下載模型</h3><p>裝好會自己打開。在「開始使用」頁選登入或<span class="nw">訪客模式，</span>按「開始下載」，中斷了會從斷掉的地方<span class="nw">接著下載。</span></p></div></li>
+        <li><span class="num" aria-hidden="true">三</span><div><h3>開始說話</h3><p>游標放在要打字的地方，按住右邊的 <kbd>Ctrl</kbd> 說話，放開就貼上。</p></div></li>
+      </ol>
     </div>
   </section>
-
-  <section class="section">
+    </section>
+    <section class="folder">
+      <h2 class="tab">功能</h2>
+      <section id="local" class="section">
     <div class="wrap split">
       <div>
         <h2>在你自己的電腦上辨識</h2>
@@ -336,8 +584,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
       </dl>
     </div>
   </section>
-
-  <section class="section">
+      <section id="zhtw" class="section">
     <div class="wrap split">
       <div>
         <h2>寫的是台灣的繁體中文</h2>
@@ -365,8 +612,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
       </div>
     </div>
   </section>
-
-  <section class="section" id="meetings">
+      <section id="meetings" class="section">
     <div class="wrap">
       <div class="split">
         <div>
@@ -387,8 +633,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
       </figure>
     </div>
   </section>
-
-  <section class="section">
+      <section id="screens" class="section">
     <div class="wrap">
       <h2>實際畫面</h2>
       <p class="intro">第一次打開會帶你下載模型、開權限；整理的程度和格式在「風格」裡調。下面是 Mac 版的畫面。</p>
@@ -404,8 +649,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
       </div>
     </div>
   </section>
-
-  <section class="section">
+      <section id="more" class="section">
     <div class="wrap">
       <h2>還能做這些</h2>
       <dl class="features">
@@ -420,27 +664,10 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
       </dl>
     </div>
   </section>
-
-  <section class="section" id="start">
-    <div class="wrap">
-      <h2>三步驟開始用</h2>
-      <p class="intro">裝好之後，照<a href="guide.html">使用導覽</a>一步一步做，做完可以打勾。</p>
-      <h3 class="os">Mac</h3>
-      <ol class="steps">
-        <li><span class="num" aria-hidden="true">一</span><div><h3>下載並放進應用程式</h3><p>下載 zip 點兩下解壓縮，把「MaxVox」拖進「應用程式」資料夾。</p></div></li>
-        <li><span class="num" aria-hidden="true">二</span><div><h3>打開 App</h3><p>已經過 Apple 公證，點兩下就能開，macOS 只會問你一次確定要打開嗎。</p></div></li>
-        <li><span class="num" aria-hidden="true">三</span><div><h3>下載模型與開權限</h3><p>照著「開始使用」頁面的引導，選登入或訪客模式，下載模型、允許麥克風，並打開「輔助使用」（新版 macOS 叫「裝置控制和資料取用」）。</p></div></li>
-      </ol>
-      <h3 class="os">Windows</h3>
-      <ol class="steps">
-        <li><span class="num" aria-hidden="true">一</span><div><h3>下載並安裝</h3><p>打開下載的 MaxVox-Setup，按「安裝」。如果跳出藍色的「Windows 已保護您的電腦」，按「其他資訊」，再按「仍要執行」。</p></div></li>
-        <li><span class="num" aria-hidden="true">二</span><div><h3>下載模型</h3><p>裝好會自己打開。在「開始使用」頁選登入或訪客模式，按「開始下載」，中斷了會從斷掉的地方接著下載。</p></div></li>
-        <li><span class="num" aria-hidden="true">三</span><div><h3>開始說話</h3><p>游標放在要打字的地方，按住右邊的 <kbd>Ctrl</kbd> 說話，放開就貼上。</p></div></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="section privacy">
+    </section>
+    <section class="folder">
+      <h2 class="tab">隱私與問題</h2>
+      <section id="privacy" class="section privacy">
     <div class="wrap">
       <h2>隱私</h2>
       <p class="intro">什麼留在你的電腦、什麼情況下會送出去，全部列在這裡。</p>
@@ -458,8 +685,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
       </ul>
     </div>
   </section>
-
-  <section class="section">
+      <section id="faq" class="section">
     <div class="wrap">
       <h2>常見問題</h2>
       <div class="faq">
@@ -479,8 +705,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
       </div>
     </div>
   </section>
-
-  <section class="section" id="feedback">
+      <section id="feedback" class="section">
     <div class="wrap">
       <h2>問題回饋</h2>
       <p class="feedback-lead">遇到問題或有建議，在軟體左下角按「寫回饋」就能直接送出。寫清楚當時做了什麼、遇到什麼狀況，附上診斷資料，對找原因最有幫助。送出後，在軟體裡就能看到處理狀態和回覆。</p>
@@ -491,8 +716,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
       <p class="meta">沒辦法登入，或軟體打不開時用這個。那邊的內容是公開的，要有 GitHub 帳號。</p>
     </div>
   </section>
-
-  <section class="section" id="changelog">
+      <section id="changelog" class="section">
     <div class="wrap">
       <h2>版本紀錄</h2>
       <ol class="log">
@@ -504,8 +728,8 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
       </ol>
     </div>
   </section>
-
-  <section class="close">
+    </section>
+    <section class="close">
     <div class="wrap">
       <h2>按住說話，放開就貼上文字</h2>
       <div class="actions">
@@ -522,6 +746,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
       <div class="phone-note only-touch">手機上沒辦法裝。請用 Mac 或 Windows 電腦打開這個網址下載。<br><button type="button" data-copy>複製網址</button></div>
     </div>
   </section>
+  </div>
 </main>
 
 <footer>
@@ -531,6 +756,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
   </div>
 </footer>
 
+<script src="assets/stage.js" defer onerror="document.documentElement.classList.add('no-stage')"></script>
 <script>
 (() => {
   // 用 Windows 看的話，示範的按鍵換成 Windows 的
@@ -673,6 +899,43 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
     try { await navigator.clipboard.writeText(location.href.split("#")[0]); b.textContent = "已複製"; }
     catch { b.textContent = location.href.split("#")[0]; }
   }));
+})();
+</script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const dir = $("#dir"), bar = $("#bar"), menu = $("#menu"), story = $("#story"), phone = matchMedia("(max-width: 1099px)");
+  // 手機、平板的抽屜
+  const drawer = on => { dir.classList.toggle("open", on); menu.setAttribute("aria-expanded", String(on)); if (phone.matches) dir.inert = !on; if (on) dir.querySelector("a").focus({ preventScroll: true }); };
+  const fit = () => { dir.classList.remove("open"); menu.setAttribute("aria-expanded", "false"); dir.inert = phone.matches; };
+  phone.addEventListener("change", fit); fit();
+  menu.addEventListener("click", () => drawer(!dir.classList.contains("open")));
+  $("#veil").addEventListener("click", () => drawer(false));
+  addEventListener("keydown", e => { if (e.key === "Escape" && dir.classList.contains("open")) { drawer(false); menu.focus(); } });
+  // 畫面不夠高時，目錄一次只打開現在這一層
+  const tidy = () => { const s = $$(".shelf"); if (innerHeight < 940 && !phone.matches && s.every(d => d.open)) { const cur = dir.querySelector("[aria-current]"); s.forEach((d, i) => { d.open = cur ? d.contains(cur) : i === 0; }); } };
+  addEventListener("resize", tidy);
+  dir.addEventListener("click", e => { if (e.target.closest("a") && phone.matches) drawer(false); });
+  // 目錄跟著捲動標出現在的位置；字幕進出時淡掉
+  const links = $$(".shelf a[href^='#']").map(a => [a, $(a.getAttribute("href"))]).filter(x => x[1]);
+  const cues = $$(".cue > div"), still = matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("shot");
+  let queued = false, now = null;
+  const paint = () => {
+    queued = false; const vh = innerHeight; let cur = links[0][0];
+    for (const [a, t] of links) { const beat = t.classList.contains("at") ? t.parentElement : t; if (beat.getBoundingClientRect().top <= vh * (beat === t ? .25 : .5)) cur = a; }
+    if (scrollY + vh >= document.documentElement.scrollHeight - 4) cur = links[links.length - 1][0];
+    if (cur !== now) { if (now) now.removeAttribute("aria-current"); cur.setAttribute("aria-current", "true"); now = cur; const box = cur.closest("details"); if (innerHeight < 940 && !phone.matches && !box.open) dir.querySelectorAll("details").forEach(d => { d.open = d === box; }); }
+    const past = story.getBoundingClientRect().bottom < vh * .5, dark = !past && document.body.classList.contains("night");
+    bar.classList.toggle("solid", story.getBoundingClientRect().bottom < 60); bar.classList.toggle("on-dark", dark); dir.classList.toggle("on-dark", dark && !phone.matches);
+    if (!document.documentElement.classList.contains("has-stage")) return;
+    if (!still) for (const c of cues) { const r = c.parentElement.getBoundingClientRect(), t = Math.abs(r.top + r.height / 2 - vh / 2) / vh; c.style.opacity = String(1 - Math.min(1, Math.max(0, (t - .06) / .3))); c.style.pointerEvents = t > .3 ? "none" : ""; }
+  };
+  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
+  addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask); new MutationObserver(ask).observe(document.body, { attributes: true, attributeFilter: ["class"] }); paint(); tidy();
+  // 換 Mac／Windows 的鍵盤
+  const os = $$("[data-os]"), pickOS = w => { os.forEach(b => b.setAttribute("aria-pressed", String((b.dataset.os === "win") === w))); };
+  pickOS(/Windows/.test(navigator.userAgent));
+  os.forEach(b => b.addEventListener("click", () => { pickOS(b.dataset.os === "win"); dispatchEvent(new CustomEvent("maxvox-os", { detail: b.dataset.os })); }));
 })();
 </script>
 </body>
