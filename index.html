@@ -285,14 +285,14 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
             <svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
             下載 Mac 版
           </a>
-          <a class="btn" href="https://github.com/Max-aiutopia/maxvox/releases/download/windows-v1.0.0/MaxVox-Setup-1.0.0.exe">
+          <a class="btn" href="https://github.com/Max-aiutopia/maxvox/releases/download/windows-v1.2.0/MaxVox-Setup-1.2.0.exe">
             <svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
             下載 Windows 版
           </a>
-          <a class="btn btn-ghost" href="#start">怎麼安裝</a>
+          <a class="btn btn-ghost" href="guide.html">下載好之後怎麼用</a>
         </div>
-        <p class="meta">Mac 版 <b>1.1</b>（2026-12-24，147 MB）・需要 Apple 晶片 Mac（M1 以後）、<span class="nw">macOS 15</span> 以上、<span class="nw">約 3 GB</span> 空間</p>
-        <p class="meta">Windows 版 <b>1.0</b>（2026-12-26，134 MB）・需要 64 位元 Windows 10 或 11、<span class="nw">約 5 GB</span> 空間，建議有 NVIDIA 顯示卡（<span class="nw">4 GB</span> 以上）</p>
+        <p class="meta">Mac 版 <b>1.2</b>（2026-12-26，148 MB）・需要 Apple 晶片 Mac（M1 以後）、<span class="nw">macOS 15</span> 以上、<span class="nw">約 3 GB</span> 空間</p>
+        <p class="meta">Windows 版 <b>1.2</b>（2026-12-26，134 MB）・需要 64 位元 Windows 10 或 11、<span class="nw">約 5 GB</span> 空間，建議有 NVIDIA 顯示卡（<span class="nw">4 GB</span> 以上）</p>
         <div class="phone-note only-touch">
           手機上沒辦法裝，這是電腦用的 app。請用 Mac 或 Windows 電腦打開這個網址下載。
           <br><button type="button" data-copy>複製網址</button>
@@ -371,14 +371,14 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
     <div class="wrap">
       <div class="split">
         <div>
-          <h2>開會也能錄成逐字稿（Mac 版）</h2>
-          <p class="intro">對方的聲音和你的麥克風都錄下來，錄完在自己的 Mac 上轉成逐字稿，能點時間重播、搜尋和匯出 Markdown。要整理重點，按一下，用自己的 Claude API 金鑰就好。Windows 版目前還沒有這個功能。</p>
+          <h2>開會也能錄成逐字稿</h2>
+          <p class="intro">對方的聲音和你的麥克風都錄下來，錄完在自己的電腦上轉成逐字稿，能點時間重播、搜尋和匯出 Markdown。要整理重點，登入後按一下，用自己的 Claude API 金鑰就好。Windows 版從 1.2 開始有會議記錄，剛加的，遇到問題請跟我們說。</p>
         </div>
         <dl class="ledger">
-          <div><dt>怎麼開始</dt><dd>按 <kbd>⌃⌥M</kbd> 開始，再按一次結束<small>也可以在「會議」頁按「開始記錄會議」；不會自己開始錄</small></dd></div>
-          <div><dt>錄到什麼</dt><dd>對方的聲音和你的麥克風<small>Zoom、Google Meet、Teams、LINE 通話，只要從這台 Mac 出聲都錄得到；只錄聲音，不錄畫面</small></dd></div>
+          <div><dt>怎麼開始</dt><dd>按 <kbd>⌃⌥M</kbd>（Windows 是 <kbd>Alt+Shift+M</kbd>）開始，再按一次結束<small>也可以在「會議」頁按「開始記錄會議」；不會自己開始錄</small></dd></div>
+          <div><dt>錄到什麼</dt><dd>對方的聲音和你的麥克風<small>Zoom、Google Meet、Teams、LINE 通話，只要從這台電腦出聲都錄得到；只錄聲音，不錄畫面</small></dd></div>
           <div><dt>逐字稿</dt><dd>標「我」和「對方」<small>對方有好幾個人時都標成「對方」，不會分是誰</small></dd></div>
-          <div><dt>重點整理</dt><dd>選用，用自己的 Claude API 金鑰<small>整理出重點、決定、待辦和待確認；沒金鑰也能錄音和看逐字稿</small></dd></div>
+          <div><dt>重點整理</dt><dd>選用，登入後用自己的 Claude API 金鑰<small>整理出重點、決定、待辦和待確認；沒金鑰也能錄音和看逐字稿</small></dd></div>
           <div><dt>先說一聲</dt><dd>App 不會通知對方<small>開始錄音前，記得自己先跟對方講</small></dd></div>
         </dl>
       </div>
@@ -395,8 +395,8 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
       <p class="intro">第一次打開會帶你下載模型、開權限；整理的程度和格式在「風格」裡調。下面是 Mac 版的畫面。</p>
       <div class="shots">
         <figure class="shot">
-          <a href="assets/screens/start.webp" target="_blank" rel="noopener"><img src="assets/screens/start.webp" width="1040" height="760" loading="lazy" alt="「開始使用」頁：下載辨識模型、允許麥克風、允許輔助使用，最後列出按鍵用法"></a>
-          <figcaption><b>開始使用</b>四個步驟，做完就能說話</figcaption>
+          <a href="assets/screens/start.webp" target="_blank" rel="noopener"><img src="assets/screens/start.webp" width="1040" height="760" loading="lazy" alt="「開始使用」頁：登入或訪客模式、下載辨識模型、允許麥克風、允許輔助使用，最後列出按鍵用法"></a>
+          <figcaption><b>開始使用</b>五個步驟，做完就能說話</figcaption>
         </figure>
         <figure class="shot">
           <a href="assets/screens/style.webp" target="_blank" rel="noopener"><img src="assets/screens/style.webp" width="1040" height="760" loading="lazy" alt="「風格」頁：自動整理分不整理、輕度、中度、高度四級，下面是格式和依 App 調整"></a>
@@ -425,16 +425,17 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
   <section class="section" id="start">
     <div class="wrap">
       <h2>三步驟開始用</h2>
+      <p class="intro">裝好之後，照<a href="guide.html">使用導覽</a>一步一步做，做完可以打勾。</p>
       <h3 class="os">Mac</h3>
       <ol class="steps">
         <li><span class="num" aria-hidden="true">一</span><div><h3>下載並放進應用程式</h3><p>下載 zip 點兩下解壓縮，把「MaxVox」拖進「應用程式」資料夾。</p></div></li>
         <li><span class="num" aria-hidden="true">二</span><div><h3>打開 App</h3><p>已經過 Apple 公證，點兩下就能開，macOS 只會問你一次確定要打開嗎。</p></div></li>
-        <li><span class="num" aria-hidden="true">三</span><div><h3>下載模型與開權限</h3><p>照著「開始使用」頁面的引導，下載模型、允許麥克風，並打開「輔助使用」（新版 macOS 叫「裝置控制和資料取用」）。</p></div></li>
+        <li><span class="num" aria-hidden="true">三</span><div><h3>下載模型與開權限</h3><p>照著「開始使用」頁面的引導，選登入或訪客模式，下載模型、允許麥克風，並打開「輔助使用」（新版 macOS 叫「裝置控制和資料取用」）。</p></div></li>
       </ol>
       <h3 class="os">Windows</h3>
       <ol class="steps">
         <li><span class="num" aria-hidden="true">一</span><div><h3>下載並安裝</h3><p>打開下載的 MaxVox-Setup，按「安裝」。如果跳出藍色的「Windows 已保護您的電腦」，按「其他資訊」，再按「仍要執行」。</p></div></li>
-        <li><span class="num" aria-hidden="true">二</span><div><h3>下載模型</h3><p>裝好會自己打開。在「開始使用」頁按「開始下載」，中斷了會從斷掉的地方接著下載。</p></div></li>
+        <li><span class="num" aria-hidden="true">二</span><div><h3>下載模型</h3><p>裝好會自己打開。在「開始使用」頁選登入或訪客模式，按「開始下載」，中斷了會從斷掉的地方接著下載。</p></div></li>
         <li><span class="num" aria-hidden="true">三</span><div><h3>開始說話</h3><p>游標放在要打字的地方，按住右邊的 <kbd>Ctrl</kbd> 說話，放開就貼上。</p></div></li>
       </ol>
     </div>
@@ -449,8 +450,11 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg><span>預設情況下，語音辨識跟輕度整理都在本機跑，錄音完全不會離開你的電腦。</span></li>
         <li class="out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9H7Z"/></svg><span>只有你主動填入自己的 Groq 金鑰並開啟雲端備援，且本機超過<span class="nw">約 2 秒</span>還沒轉好時，<em>那一句的錄音才會送到 Groq（美國）辨識。</em>Windows 電腦沒有可用的 NVIDIA 顯示卡時不一樣：設了金鑰並開著雲端備援，<em>每一句的錄音都會先送到 Groq，</em>沒網路時才用本機。</span></li>
         <li class="out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h10"/><path d="M4 18h13"/></svg><span>聽寫時，只有你主動填入自己的 Claude API 金鑰，並選了中度或高度整理，<em>辨識後的文字才會送給 Claude AI 整理。</em></span></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19a6 6 0 0 1 12 0"/><path d="M17 7a4 4 0 0 1 0 6"/><path d="M19.5 4.5a8 8 0 0 1 0 11"/></svg><span>（Mac 版）會議錄音和逐字稿都只留在你自己的 Mac 上，轉成文字也在本機跑。錄音可以設定保留 30 天、90 天、永久，或轉完就刪。</span></li>
-        <li class="out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h10"/><path d="M4 18h13"/></svg><span>（Mac 版）只有你按下整理重點，或設成轉完自動整理時，<em>會議的文字逐字稿才會用你的金鑰送給 Claude，</em>錄音不會送。</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19a6 6 0 0 1 12 0"/><path d="M17 7a4 4 0 0 1 0 6"/><path d="M19.5 4.5a8 8 0 0 1 0 11"/></svg><span>會議錄音和逐字稿都只留在你自己的電腦上，轉成文字也在本機跑。錄音可以設定保留 30 天、90 天、永久，或轉完就刪。</span></li>
+        <li class="out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h10"/><path d="M4 18h13"/></svg><span>只有你按下整理重點，或設成轉完自動整理時，<em>會議的文字逐字稿才會用你的金鑰送給 Claude，</em>錄音不會送。</span></li>
+        <li class="out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9H7Z"/></svg><span>用 Google 登入時，會存你的帳號名稱、Email、Google 帳號編號、登入的版本（Mac 或 Windows），以及第一次登入和最近一次使用的時間。這只用來知道問題是誰回報的、怎麼回覆你，<em>錄音、說話內容、會議逐字稿、字典和金鑰都不會傳給 MaxVox。</em>不登入就不會存這些。</span></li>
+        <li class="out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9H7Z"/></svg><span>送出問題回饋時，會存你寫的內容、軟體版本、系統版本、晶片或顯示卡型號和記憶體大小。「附上診斷資料」預設是勾選的，會再加上啟動、錯誤和時間長度的紀錄，送出前可以看全文，也可以取消勾選。</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/></svg><span>這些資料放在 Cloudflare（美國公司）的資料庫，帳號資料會留到你刪除帳號為止。到軟體的「設定 → 帳號 → 刪除帳號」，就能把帳號和送過的回饋一起刪掉，資料庫的備份最多再留 7 天。</span></li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg><span>App 每天檢查更新時，會連到 GitHub 讀取版本清單。第一次下載模型時，Mac 版和 Windows 版會連到 Hugging Face；Windows 有 NVIDIA 顯示卡的話，還會從 PyPI 下載 NVIDIA 的函式庫。</span></li>
       </ul>
     </div>
@@ -461,14 +465,17 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
       <h2>常見問題</h2>
       <div class="faq">
         <details><summary>要錢嗎？</summary><p>目前免費下載使用。本機辨識和輕度整理都不用錢；如果你自己想接 Claude AI 做中高度整理（費用依用量付給 Anthropic），或接 Groq 做雲端備援（一小時錄音<span class="nw">約 US$0.04</span>），才需要自己申請金鑰並付費給他們。</p></details>
+        <details><summary>一定要註冊嗎？</summary><p>不用，選訪客模式就能直接開始。目前免費，用 Google 帳號登入也不用錢，沒有另外的密碼。</p></details>
+        <details><summary>訪客和登入差在哪？</summary><p>訪客可以用按住說話、貼上、字典、片段、本機輕度整理，以及會議錄音和逐字稿，文字紀錄只看得到最新 3 則。登入後會多出中度與高度的 AI 整理、會議重點整理、問題回饋，也能看完整的文字紀錄；舊紀錄只是先藏起來，不會刪，登入就全部出現。AI 功能要用自己的 Claude 金鑰，費用付給 Anthropic。</p></details>
         <details><summary>我的 Mac 能不能用？</summary><p>需要 Apple 晶片的 Mac（M1 以後的機型，Intel 的 Mac 不行），系統要 <span class="nw">macOS 15</span> 以上，硬碟大約要有 3 GB 空間。記憶體建議 <span class="nw">16 GB</span>。</p></details>
         <details><summary>我的 Windows 電腦能不能用？</summary><p>需要 64 位元的 Windows 10 或 11，硬碟大約要有 5 GB 空間。建議有記憶體 <span class="nw">4 GB</span> 以上的 NVIDIA 顯示卡，講完一句大約半秒到一秒就好。沒有的話也能用，只是一句要等 6 到 12 秒；可以自己申請 Groq 金鑰、打開雲端備援，之後每一句的錄音會先送到 Groq 辨識，不到 1 秒就好，沒網路時才用本機。</p></details>
         <details><summary>Windows 跳出「已保護您的電腦」怎麼辦？</summary><p>這是 Windows 對還不常見的新程式的提醒，MaxVox 的 Windows 版目前沒有買程式碼簽章憑證，所以會出現。確定是從這個網頁下載的，就按「其他資訊」，再按「仍要執行」。</p></details>
         <details><summary>沒有網路可以用嗎？</summary><p>可以。第一次打開需要網路下載辨識模型（<span class="nw">約 1.6 GB</span>，Windows 有 NVIDIA 顯示卡<span class="nw">約 2.9 GB</span>），下載那一次就好，之後離線也能辨識。</p></details>
         <details><summary>會不會把我的錄音傳出去？</summary><p>只要你不自己設定 Groq 雲端備援金鑰，錄音就完全不會離開你的電腦。就算開了雲端備援，也只有電腦太忙、本機超過<span class="nw">約 2 秒</span>還沒轉好時，才會把那一句送去辨識。例外是沒有可用 NVIDIA 顯示卡的 Windows 電腦，開了之後每一句都會先送去辨識。會議錄音不會送。</p></details>
-        <details><summary>可以錄 Zoom 或 Google Meet 嗎？</summary><p>Mac 版可以，Windows 版還沒有會議記錄。MaxVox 會同時錄這台 Mac 正在播的聲音和你的麥克風，所以 Zoom、Google Meet、Teams、LINE 通話，只要聲音從這台 Mac 出來都錄得到。第一次會跳出 macOS 的詢問，要按允許。它只錄聲音、不錄畫面，也不會通知對方正在錄音，開始前記得自己先跟對方說。</p></details>
+        <details><summary>可以錄 Zoom 或 Google Meet 嗎？</summary><p>可以。MaxVox 錄的是這台電腦正在播的聲音和你的麥克風，所以 Zoom、Google Meet、Teams、LINE 通話都錄得到。Mac 第一次錄會跳出 macOS 的詢問，要按允許。只錄聲音，不錄畫面，也不會通知對方，開始錄之前記得先跟對方說。</p></details>
         <details><summary>會議的重點整理要錢嗎？</summary><p>錄音和轉逐字稿都在本機跑，不用錢，也不用金鑰。重點整理是選用的，會用你自己的 Claude API 金鑰把文字逐字稿送給 Claude，一小時的會議<span class="nw">約 US$0.05～0.1</span>，費用付給 Anthropic。預設是你在「摘要」按了才送，設定裡也可以改成轉完自動整理。</p></details>
         <details><summary>怎麼更新到最新版？</summary><p>App 每天會自己檢查一次，有新版會跳出視窗，按一下就能更新。你也可以隨時點選單列（Windows 是右下角）的圖示，選「檢查更新…」。</p></details>
+        <details><summary>怎麼刪除帳號？</summary><p>到「設定 → 帳號 → 刪除帳號」。你的帳號和送過的回饋會一起從資料庫刪掉，資料庫的備份最多再留 7 天。</p></details>
         <details><summary>不想用了怎麼移除？</summary><p>Mac：把「應用程式」裡的「MaxVox」拖進垃圾桶就行。如果想連資料一起清掉，去 <code>~/Library/Application Support/MaxVox</code> 把整個資料夾刪掉。</p><p>Windows：到「設定 → 應用程式 → 已安裝的應用程式」找到 MaxVox，按「解除安裝」。想連字典和紀錄一起刪，把視窗裡的那一格打勾。</p></details>
       </div>
     </div>
@@ -477,12 +484,12 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
   <section class="section" id="feedback">
     <div class="wrap">
       <h2>問題回饋</h2>
-      <p class="feedback-lead">試用時遇到問題，歡迎寫下來：哪一版、在哪個 app、發生什麼事。你如果知道可以怎麼修，也一起寫，我們會參考。別人回報的問題，你也可以在下面留言補充或提供修法。</p>
+      <p class="feedback-lead">遇到問題或有建議，在軟體左下角按「寫回饋」就能直接送出。寫清楚當時做了什麼、遇到什麼狀況，附上診斷資料，對找原因最有幫助。送出後，在軟體裡就能看到處理狀態和回覆。</p>
+      <p class="meta">要登入才能送出；內容不公開，只有 MaxVox 的開發者看得到。請不要貼金鑰、密碼。</p>
       <div class="actions">
-        <a class="btn feedback-btn" href="https://github.com/Max-aiutopia/maxvox/issues/new?template=feedback.yml">回報問題或提供修法</a>
-        <a class="btn btn-ghost" href="https://github.com/Max-aiutopia/maxvox/issues">看大家回報了什麼</a>
+        <a class="btn btn-ghost" href="https://github.com/Max-aiutopia/maxvox/issues/new?template=feedback.yml">改到 GitHub 回報</a>
       </div>
-      <p class="meta">會打開 GitHub，需要有 GitHub 帳號（免費）。內容是公開的，請不要貼 API 金鑰、密碼或你講話的內容。</p>
+      <p class="meta">沒辦法登入，或軟體打不開時用這個。那邊的內容是公開的，要有 GitHub 帳號。</p>
     </div>
   </section>
 
@@ -490,7 +497,9 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
     <div class="wrap">
       <h2>版本紀錄</h2>
       <ol class="log">
+        <li><span class="ver">Windows 1.2<small>2026-12-26</small></span><p>新增會議記錄。按 Alt+Shift+M，或在「會議」頁按「開始記錄會議」，電腦播的聲音和你的麥克風都會錄下來，錄完在你的電腦上轉成逐字稿，標出「我」和「對方」，可以點時間重播、搜尋、匯出 Markdown。開始錄之前，記得先跟對方說。更新後第一次打開，會請你選「用 Google 登入」或「訪客模式」，登入不用錢。沒登入時，中度和高度整理會先改用輕度，會議重點整理不能用，文字紀錄只看得到最新 3 則；舊的不會刪，登入就全部出現。左下角多了「寫回饋」，登入後可以直接回報問題、看回覆。</p></li>
         <li><span class="ver">Windows 1.0<small>2026-12-26</small></span><p>Windows 版第一版。聽寫、字典、片段、風格、AI 整理、雲端備援都跟 Mac 版一樣；會議記錄還沒有。</p></li>
+        <li><span class="ver">1.2<small>2026-12-26</small></span><p>更新後第一次打開，會請你選「用 Google 登入」或「訪客模式」，登入不用錢。沒登入也能說話、貼上、錄會議，但中度和高度整理會先改用輕度，會議重點整理不能用，文字紀錄只看得到最新 3 則；舊的不會刪，登入就全部出現。左下角多了「寫回饋」，登入後可以直接回報問題、看回覆。刪掉一句紀錄、字典或片段，10 秒內可以按「復原」。</p></li>
         <li><span class="ver">1.1<small>2026-12-24</small></span><p>新增會議記錄。按 ⌃⌥M，或在「會議」頁按「開始記錄會議」，對方的聲音和你的麥克風都會錄下來，錄完在你的 Mac 上轉成逐字稿，標出「我」和「對方」，可以點時間重播、搜尋、匯出 Markdown。貼上自己的 Claude API 金鑰，還能按一下整理重點。開始錄之前，記得先跟對方說。</p></li>
         <li><span class="ver">1.0<small>2026-12-24</small></span><p>MaxVox 第一版。講很長一段話再交給 AI 整理時，會等它整理完，不會中途放棄、只貼上沒整理的版本。</p></li>
       </ol>
@@ -505,12 +514,12 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
           <svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
           下載 Mac 版
         </a>
-        <a class="btn" href="https://github.com/Max-aiutopia/maxvox/releases/download/windows-v1.0.0/MaxVox-Setup-1.0.0.exe">
+        <a class="btn" href="https://github.com/Max-aiutopia/maxvox/releases/download/windows-v1.2.0/MaxVox-Setup-1.2.0.exe">
           <svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
           下載 Windows 版
         </a>
       </div>
-      <p class="meta">Mac 版 <b>1.1</b>・Apple 晶片 Mac（M1 以後）・<span class="nw">macOS 15</span> 以上<br>Windows 版 <b>1.0</b>・64 位元 Windows 10 或 11</p>
+      <p class="meta">Mac 版 <b>1.2</b>・Apple 晶片 Mac（M1 以後）・<span class="nw">macOS 15</span> 以上<br>Windows 版 <b>1.2</b>・64 位元 Windows 10 或 11</p>
       <div class="phone-note only-touch">手機上沒辦法裝。請用 Mac 或 Windows 電腦打開這個網址下載。<br><button type="button" data-copy>複製網址</button></div>
     </div>
   </section>
@@ -530,7 +539,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
   const HOLD = windows ? "ControlRight" : "AltRight";
   if (windows) {
     const get = document.querySelector("[data-get]");
-    get.href = "https://github.com/Max-aiutopia/maxvox/releases/download/windows-v1.0.0/MaxVox-Setup-1.0.0.exe";
+    get.href = "https://github.com/Max-aiutopia/maxvox/releases/download/windows-v1.2.0/MaxVox-Setup-1.2.0.exe";
     get.textContent = "下載 Windows 版";
     document.getElementById("key-glyph").textContent = "⌃";
     document.getElementById("key-legend").textContent = "Ctrl";
