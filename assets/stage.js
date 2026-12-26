@@ -62,7 +62,7 @@ vec3 shade(vec3 w, vec3 n, vec3 base, float rough, float ao){
   c += base * mix(uGround, uSky, n.y * .5 + .5) * ao;
   vec3 r = reflect(-v, n); float box = smoothstep(.55, .95, r.y) + .5 * smoothstep(.75, .98, dot(r, normalize(vec3(-uSun.x, .25, -uSun.z))));
   c += box * uSky * (.03 + .55 * pow(1. - nv, 4.)) * (1. - rough) * ao;
-  vec3 gv = uGlowPos - w; float gd = dot(gv, gv); c += base * uGlowCol * max(dot(n, normalize(gv)) * .8 + .2, 0.) / (1. + gd * .018);
+  vec3 gv = uGlowPos - w; float gd = dot(gv, gv); c += base * uGlowCol * max(dot(n, normalize(gv)) * .8 + .2, 0.) / (1. + gd * .0075);
   return c;
 }
 vec3 film(vec3 c){ c = c * (2.51 * c + .03) / (c * (2.43 * c + .59) + .14); return pow(clamp(c, 0., 1.), vec3(1. / 2.2)); }`;
@@ -99,13 +99,25 @@ void main(){
   vec3 c = shade(vW, n, base, rough, 1.) + vC.rgb * vC.a;
   o = vec4(film(c), 1.);
 }`;
-const MESH_VS = `#version 300 es
-layout(location=0) in vec3 aP; layout(location=1) in vec3 aN; uniform mat4 uVP; uniform vec4 uPlace; out vec3 vW, vN; out float vY;
-void main(){ vW = aP + uPlace.xyz; vN = aN; vY = aP.y; gl_Position = uVP * vec4(vW, 1.); }`;
-const MESH_FS = `#version 300 es
-precision highp float; in vec3 vW, vN; in float vY; out vec4 o; uniform vec3 uBase;
+const MAN_VS = `#version 300 es
+layout(location=0) in vec3 aP; layout(location=1) in vec3 aN; layout(location=2) in vec2 aU; layout(location=3) in vec4 aB;
+uniform mat4 uVP; uniform vec3 uLo, uSz, uAt, uPv[4]; uniform vec4 uRt[4]; out vec3 vW, vN; out vec2 vU; out float vY;
+vec3 rot(vec4 q, vec3 v){ vec3 t = 2. * cross(q.xyz, v); return v + q.w * t + cross(q.xyz, t); }
+void bend(inout vec3 p, inout vec3 n, int i, float w){ if (w <= 0.) return; vec4 q = normalize(mix(vec4(0., 0., 0., 1.), uRt[i], w)); p = uPv[i] + rot(q, p - uPv[i]); n = rot(q, n); }
+void main(){ vec3 p = uLo + aP * uSz, n = aN; vY = p.y; bend(p, n, 3, aB.w); bend(p, n, 2, aB.z); bend(p, n, 0, aB.x); bend(p, n, 1, aB.y);
+  vW = p + uAt; vN = n; vU = aU; gl_Position = uVP * vec4(vW, 1.); }`;
+const MAN_FS = `#version 300 es
+precision highp float; in vec3 vW, vN; in vec2 vU; in float vY; out vec4 o; uniform sampler2D uTex, uNor; uniform float uA;
 ${LIGHT}
-void main(){ o = vec4(film(shade(vW, normalize(vN), uBase, .62, mix(.7, 1., smoothstep(-1., 1.5, vY)))), 1.); }`;
+void main(){
+  vec3 n = normalize(vN), a = dFdx(vW), b = dFdy(vW), bp = cross(b, n), ap = cross(n, a); vec2 da = dFdx(vU), db = dFdy(vU);
+  vec3 t = bp * da.x + ap * db.x, k = bp * da.y + ap * db.y; float s = inversesqrt(max(max(dot(t, t), dot(k, k)), 1e-12));
+  vec3 m = texture(uNor, vU).xyz; vec2 e = m.xy * 2. - 1.; n = normalize(t * s * e.x - k * s * e.y + n * sqrt(max(0., 1. - dot(e, e))));
+  vec3 base = texture(uTex, vU).rgb; float skin = smoothstep(1.25, 1.7, base.r / max(base.g, .01)) * smoothstep(.05, .16, base.r);
+  vec3 c = shade(vW, n, base, clamp(m.z, .3, 1.), mix(.55, 1., smoothstep(-1., 5., vY)));
+  float nl = dot(n, uSun); c += base * vec3(1., .42, .28) * uSunCol * skin * .07 * smoothstep(-.45, .1, nl) * (1. - smoothstep(.1, .6, nl));   // 皮膚邊緣透一點紅
+  o = vec4(film(c), uA);
+}`;
 const FLOOR_VS = `#version 300 es
 layout(location=0) in vec2 aP; uniform mat4 uVP; uniform vec4 uPlace; out vec3 vW;
 void main(){ vW = vec3(aP.x * 160. + uPlace.x, uPlace.y, aP.y * 160. + uPlace.z); gl_Position = uVP * vec4(vW, 1.); }`;
@@ -114,14 +126,14 @@ precision highp float; in vec3 vW; out vec4 o; uniform vec3 uBg; uniform vec4 uB
 ${LIGHT}
 float box(vec2 p, vec2 b, float s){ vec2 a = (p + b) / s, c = (p - b) / s; vec2 e = clamp(a * .7, -1., 1.), f = clamp(c * .7, -1., 1.); e = e * (1.5 - .5 * e * e); f = f * (1.5 - .5 * f * f); vec2 r = (e - f) * .5; return r.x * r.y; }
 void main(){
-  vec3 bg = uBg; float sh = max(abs(vW.x), abs(vW.z - 1.5)) < 15. ? shadow(vW, vec3(0., 1., 0.), .4, 28) : 1.; float ao = 1.;
+  vec3 bg = uBg; float sh = max(abs(vW.x), abs(vW.z - 4.)) < 24. ? shadow(vW, vec3(0., 1., 0.), .4, 28) : 1.; float ao = 1.;
   for (int i = 0; i < 4; i++) if (uBlob[i].z > 0.) ao *= 1. - .34 * box(vW.xz - uBlob[i].xy, uBlob[i].zw, uBlobS[i]);
   vec2 far = vW.xz - uEye.xz; float fade = 1. - smoothstep(45., 120., length(vW.xz));
   vec2 g = abs(fract(vW.xz / 2.4 - .5) - .5) * 2.4 / fwidth(vW.xz); float line = (1. - min(min(g.x, g.y), 1.)) * fade * (1. - smoothstep(14., 46., length(vW.xz - uGridO)));
   vec3 gv = uGlowPos - vW; float glow = max(gv.y, 0.) / (6. + dot(gv, gv) * .35);
   vec3 c = bg * mix(1., mix(.66, 1., sh) * ao, fade);
   c = mix(c, mix(vec3(.184, .478, .341), vec3(.45, .78, .6), uDark), line * mix(.16, .11, uDark));
-  c += uGlowCol * glow * fade * .16;
+  c += uGlowCol * glow * fade * .11;
   o = vec4(c, 1.);
 }`;
 const SCREEN_VS = `#version 300 es
@@ -148,6 +160,8 @@ void main(){
 }`;
 const DEPTH_FS = `#version 300 es
 precision highp float; void main(){}`;
+const FADE_FS = `#version 300 es
+precision highp float; uniform float uA; void main(){ if (fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))) >= uA) discard; }`;
 
 function program(vs, fs) {
   const p = gl.createProgram();
@@ -163,7 +177,7 @@ function program(vs, fs) {
 }
 let P;
 try {
-  P = { box: program(BOX_VS, BOX_FS), mesh: program(MESH_VS, MESH_FS), floor: program(FLOOR_VS, FLOOR_FS), screen: program(SCREEN_VS, SCREEN_FS), over: program(OVER_VS, OVER_FS), boxD: program(BOX_VS, DEPTH_FS), meshD: program(MESH_VS, DEPTH_FS) };
+  P = { box: program(BOX_VS, BOX_FS), man: program(MAN_VS, MAN_FS), floor: program(FLOOR_VS, FLOOR_FS), screen: program(SCREEN_VS, SCREEN_FS), over: program(OVER_VS, OVER_FS), boxD: program(BOX_VS, DEPTH_FS), manD: program(MAN_VS, FADE_FS) };
 } catch (e) { console.error("3D 舞台沒有開啟：", e.message); document.documentElement.classList.add("no-stage"); return; }
 
 /* ───────── 圓角方塊（每個實例自己的大小和圓角） ───────── */
@@ -196,64 +210,24 @@ function box(pos, q, half, r, col, o = {}) {
 const quadVAO = gl.createVertexArray(); gl.bindVertexArray(quadVAO);
 gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); gl.bindVertexArray(null);
 
-/* ───────── 說話的人：用距離場雕出來的半身像，開頁時算一次 ───────── */
-const bust = (() => {
-  const el = (x, y, z, c, r) => { const px = (x - c[0]) / r[0], py = (y - c[1]) / r[1], pz = (z - c[2]) / r[2]; const k0 = Math.hypot(px, py, pz), k1 = Math.hypot(px / r[0], py / r[1], pz / r[2]); return k0 * (k0 - 1) / (k1 || 1e-6); };
-  const cap = (x, y, z, a, b, r) => { const ba = V.sub(b, a), pa = [x - a[0], y - a[1], z - a[2]], h = clamp(V.dot(pa, ba) / V.dot(ba, ba)); return Math.hypot(pa[0] - ba[0] * h, pa[1] - ba[1] * h, pa[2] - ba[2] * h) - r; };
-  const su = (a, b, k) => { const h = clamp(.5 + .5 * (b - a) / k); return mix(b, a, h) - k * h * (1 - h); };
-  const skin = (X, y, z) => {
-    const x = Math.abs(X); let d = el(x, y, z, [0, 5.5, 0], [1.72, 1.86, 1.76]);
-    d = su(d, el(x, y, z, [0, 4.72, -.28], [1.22, 1.08, 1.26]), .5);
-    d = su(d, el(x, y, z, [0, 5.06, -1.84], [.19, .22, .26]), .14);
-    d = su(d, el(x, y, z, [1.74, 5.2, .1], [.2, .4, .3]), .1);
-    return su(d, cap(x, y, z, [0, 4.2, .2], [0, 2.7, .3], .74), .3);
-  };
-  const hair = (X, y, z) => {
-    const x = Math.abs(X); let d = el(x, y, z, [0, 5.86, .2], [1.97, 1.92, 1.98]);
-    d = su(d, el(X, y, z, [-.5, 7.2, -.75], [1.35, .72, 1.15]), .45);           // 瀏海往旁邊撥
-    d = -su(-d, el(x, y, z, [0, 4.62, -1.62], [1.86, 1.72, 1.66]), .16);
-    d = -su(-d, el(x, y, z, [1.95, 4.75, -.2], [.62, 1.0, .72]), .12);
-    return -su(-d, 4.35 + z * .12 - y > 0 ? -(4.35 + z * .12 - y) : y - (4.35 + z * .12), .2);
-  };
-  const shirt = (X, y, z) => {
-    const x = Math.abs(X); let d = el(x, y, z, [0, .9, .35], [2.35, 2.2, 1.35]);
-    d = su(d, cap(x, y, z, [0, 2.2, .32], [1.75, 1.95, .3], .82), .6);
-    d = su(d, el(x, y, z, [0, -.6, .3], [2.25, 1.9, 1.3]), .5);
-    const ring = Math.hypot(Math.hypot(x, z - .28) - .86, (y - 2.98) * .9) - .24; d = su(d, ring, .16);
-    return Math.max(d, -1.04 - y);
-  };
-  const S = .1;
-  const mesh = (f, lo, hi) => {
-  const n = [0, 1, 2].map(q => Math.ceil((hi[q] - lo[q]) / S));
-  const at = (i, j, k) => i + n[0] * (j + n[1] * k), D = new Float32Array(n[0] * n[1] * n[2]);
-  for (let k = 0; k < n[2]; k++) for (let j = 0; j < n[1]; j++) for (let i = 0; i < n[0]; i++) D[at(i, j, k)] = f(lo[0] + i * S, lo[1] + j * S, lo[2] + k * S);
-  const id = new Int32Array(D.length).fill(-1), v = [], idx = [];
-  for (let k = 0; k < n[2] - 1; k++) for (let j = 0; j < n[1] - 1; j++) for (let i = 0; i < n[0] - 1; i++) {
-    let m = 0, c = 0, px = 0, py = 0, pz = 0; const g = [];
-    for (let q = 0; q < 8; q++) { const d = D[at(i + (q & 1), j + (q >> 1 & 1), k + (q >> 2))]; g.push(d); if (d < 0) m |= 1 << q; }
-    if (m === 0 || m === 255) continue;
-    for (const [a, b] of [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [1, 3], [4, 6], [5, 7], [0, 4], [1, 5], [2, 6], [3, 7]]) if ((g[a] < 0) !== (g[b] < 0)) {
-      const t = g[a] / (g[a] - g[b]); px += mix(a & 1, b & 1, t); py += mix(a >> 1 & 1, b >> 1 & 1, t); pz += mix(a >> 2, b >> 2, t); c++;
-    }
-    const x = lo[0] + (i + px / c) * S, y = lo[1] + (j + py / c) * S, z = lo[2] + (k + pz / c) * S, e = .035;
-    const N = V.norm([f(x + e, y, z) - f(x - e, y, z), f(x, y + e, z) - f(x, y - e, z), f(x, y, z + e) - f(x, y, z - e)]);
-    id[at(i, j, k)] = v.length / 6; v.push(x, y, z, ...N);
-  }
-  const quad = (a, b, c, d, fl) => { if (a < 0 || b < 0 || c < 0 || d < 0) return; fl ? idx.push(a, b, c, a, c, d) : idx.push(a, c, b, a, d, c); };
-  for (let k = 1; k < n[2] - 1; k++) for (let j = 1; j < n[1] - 1; j++) for (let i = 1; i < n[0] - 1; i++) {
-    const s = D[at(i, j, k)] < 0;
-    if (s !== D[at(i + 1, j, k)] < 0) quad(id[at(i, j - 1, k - 1)], id[at(i, j, k - 1)], id[at(i, j, k)], id[at(i, j - 1, k)], s);
-    if (s !== D[at(i, j + 1, k)] < 0) quad(id[at(i - 1, j, k - 1)], id[at(i - 1, j, k)], id[at(i, j, k)], id[at(i, j, k - 1)], s);
-    if (s !== D[at(i, j, k + 1)] < 0) quad(id[at(i - 1, j - 1, k)], id[at(i, j - 1, k)], id[at(i, j, k)], id[at(i - 1, j, k)], s);
-  }
-  const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.STATIC_DRAW);
-  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 24, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 24, 12);
-  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(idx), gl.STATIC_DRAW); gl.bindVertexArray(null);
-  return { vao, n: idx.length };
-  };
-  return { skin: mesh(skin, [-2.3, 2.3, -2.5], [2.3, 7.8, 2.3]), hair: mesh(hair, [-2.4, 3.9, -2.4], [2.4, 8.5, 2.6]), shirt: mesh(shirt, [-3.2, -1.4, -1.6], [3.2, 3.6, 2.2]) };
-})();
+/* ───────── 說話的人：Blender 整理過的模型（做法在 site/_互動版/人物/） ───────── */
+const asset = n => (window.MAXVOX_ASSETS || {})[n] || "assets/" + n;
+let man = null;
+const texImage = async (url, internal, premul) => {
+  const im = new Image(); im.decoding = "async"; im.src = url; await im.decode(); if (!window.__snap) await new Promise(requestAnimationFrame);
+  const t = gl.createTexture(), an = gl.getExtension("EXT_texture_filter_anisotropic"); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, !!premul); gl.texImage2D(gl.TEXTURE_2D, 0, internal, gl.RGBA, gl.UNSIGNED_BYTE, im); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  if (an) gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, 8); return t;
+};
+const loadMan = async () => {
+  const b = await (await fetch(asset("man/man.bin"))).arrayBuffer(), n = new DataView(b).getUint32(0, true), m = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))); let at = 4 + n;
+  const vao = gl.createVertexArray(); gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Uint8Array(b, at, m.nv * 20), gl.STATIC_DRAW); at += m.nv * 20;
+  [[3, gl.UNSIGNED_SHORT, 0], [3, gl.BYTE, 8], [2, gl.UNSIGNED_SHORT, 12], [4, gl.UNSIGNED_BYTE, 16]].forEach(([k, t, o], i) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, k, t, true, 20, o); });
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint8Array(b, at, m.ni * 2), gl.STATIC_DRAW); gl.bindVertexArray(null);
+  const small = phone.matches ? "_s" : ""; m.vao = vao; m.color = await texImage(asset(`man/color${small}.webp`), gl.SRGB8_ALPHA8); m.normal = await texImage(asset(`man/normal${small}.webp`), gl.RGBA8);
+  man = m; dirty = true;
+};
 
 /* ───────── 鍵盤 ───────── */
 const ROWS = [
@@ -285,18 +259,12 @@ function drawAtlas() {
 }
 
 /* 電腦螢幕：MaxVox 自己畫出來的畫面（假資料），由 螢幕畫面_產生程式/ 產生 */
-const tex = {}, shotURL = n => (window.MAXVOX_ASSETS || {})[n] || "assets/screen/" + n;
+const tex = {};
 const lite = phone.matches && innerWidth * Math.min(devicePixelRatio || 1, 2) < 1100 ? "_s" : "";
 (async () => {
-  const aniso = gl.getExtension("EXT_texture_filter_anisotropic");
-  for (const n of ["mail", "sprites", "rec", "work", "done", "home"]) {   // 一張一張來，不會卡住捲動
-    const im = new Image(); im.decoding = "async"; const file = n === "sprites" ? "sprites.webp" : n + lite + ".webp"; im.src = shotURL(file) || "";
-    try {
-      await im.decode(); if (!window.__snap) await new Promise(requestAnimationFrame); const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, t);
-      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, n === "sprites"); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.generateMipmap(gl.TEXTURE_2D);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, 8); tex[n] = t; dirty = true;
-    } catch (e) { console.warn("螢幕畫面沒載到：", n, e.message); }
+  for (const n of ["mail", "sprites", "man", "rec", "work", "done", "home"]) {   // 一張一張來，不會卡住捲動
+    try { if (n === "man") await loadMan(); else { tex[n] = await texImage(asset("screen/" + (n === "sprites" ? n : n + lite) + ".webp"), gl.RGBA, n === "sprites"); dirty = true; } }
+    catch (e) { console.warn("3D 素材沒載到：", n, e.message); }
   }
   window.__screens = true;
 })();
@@ -333,12 +301,13 @@ const CAMS = [
   [6.0, 5.95, .22, "end", -1.0]
 ], CN = CAMS.length;
 const pt = (x, y, z) => x.flatMap(a => y.flatMap(b => z.map(d => [a, b, d])));
+const MX = [-4.4, 8.6], MY = 18.8, MZ = [6.5, 13.8];   // 人大概佔的範圍
 const SETS = {
   kb: { at: [0, 1.6, .6], pts: pt([-7.8, 7.8], [1.6, 2.4], [-2.7, 3.9]) },
   key: { at: [3.9, .6, 3.1], pts: pt([2.2, 5.6], [.2, .8], [1.9, 4.3]) },
-  all: { at: [0, 3, 1], pts: [...pt([-5.3, 5.3], [0, 7.7], [-6.4]), ...pt([-3, 3], [0, 5], [7.4, 9.8]), ...pt([-1.6, 1.6], [8.9], [7.4, 9.8]), ...pt([-7.8, 7.8], [.2], [-2.7, 3.9])] },
-  scr: { at: [0, 4.4, -6.2], pts: pt([-5.4, 5.4], [1.3, 7.7], [-6.4, -6.2]) },
-  end: { at: [0, 3, -3], pts: [...pt([-5.3, 5.3], [.6, 7.7], [-6.4]), ...pt([-6, 4], [.4], [-2.7, 1]), ...pt([-1, 1], [8.4], [8.4])] }
+  all: { at: [0, 7, 3], pts: [...pt([-8.7, 8.7], [0, 12.9], [-10]), ...pt(MX, [1], MZ), ...pt([.4, 3.8], [MY], [8.5, 12.5]), ...pt([-7.8, 7.8], [.2], [-2.7, 3.9])] },
+  scr: { at: [0, 7.6, -9.8], pts: pt([-8.9, 8.9], [2.5, 12.9], [-10, -9.7]) },
+  end: { at: [0, 6, -4], pts: [...pt([-8.7, 8.7], [1, 12.9], [-10]), ...pt([-7.8, 7.8], [.4], [-2.7, 3.9])] }
 };
 function curve(c) {   // 單調三次曲線：經過每個鏡頭，速度連續，不會衝過頭
   let i = 0; while (i < CN - 2 && c > CAMS[i + 1][0]) i++; const h = CAMS[i + 1][0] - CAMS[i][0], t = clamp((c - CAMS[i][0]) / h), t2 = t * t, t3 = t2 * t;
@@ -361,7 +330,7 @@ function fitTo(set, dir, rt, up, box) {
 const COL = { base: srgb("#A9B5A8"), key: srgb("#F4F6F0"), mod: srgb("#C6D1C3"), hot: srgb("#2F7A57"), esc: srgb("#C2362B"), body: srgb("#D6DCD3"), dark: srgb("#1A2620"), paper: srgb("#FBFCF8"), red: srgb("#D8463A"), skin: srgb("#E6BC9C"), hair: srgb("#22332A"), shirt: srgb("#3C8A66"), ink: srgb("#16211B"), lip: srgb("#8E2F2A"), green: srgb("#3E9A6F") };
 
 let lastN = "", W = 0, H = 0, dpr = 1, seen = 0, shown = 0, t0 = performance.now(), last = t0, visible = true, dirty = true, pressT = -9, hops = [], pointer = [0, 0], sway = [0, 0], hover = -1, VP = null, eye = [0, 0, 0], KB = { pos: [0, 0, 0], q: ID };
-const MON = { pos: [0, 4.5, -6.4], half: [5.3, 3.12, .16] }, MAN = [0, 0, 8.7], MOUTH = [0, 5.6, 6.8];
+const MON = { pos: [0, 7.7, -10], half: [8.7, 5.12, .22], scr: [8.36, 4.823] };
 
 let fits = null, tops = [], vh = 1, vel = 0, cutting = false, slow = 0, quality = 1;
 const axes = (az, el) => { const d = [Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)], r = V.norm(V.cross([0, 1, 0], d)); return [d, r, V.cross(d, r)]; };
@@ -371,7 +340,7 @@ function resize() {
   tops = [...story.querySelectorAll(".beat")].map(b => { const q = b.getBoundingClientRect(); return [q.top + scrollY, q.height]; });
   const cw = W / dpr, ch = H / dpr, wide = cw >= 1100 || cw / ch > 1, pad = window.__poster ? 0 : cw >= 1100 ? 236 + clamp(cw * .04, 28, 76) + Math.min(cw * .29, 460) : wide ? clamp(cw * .05, 20, 56) + Math.min(cw * .36, 400) : 0;
   const hx = x => (x - cw / 2) / (ch / 2), hy = y => (ch / 2 - y) / (ch / 2);   // 畫面像素 → 半個畫面高
-  const boxOf = k => wide ? (k === "key" ? [hx(pad + (cw - pad) * .28), hx(pad + (cw - pad) * .8), hy(ch * .66), hy(ch * .3)] : k === "end" ? [hx(pad + 40), hx(cw * 1.02), hy(ch * .97), hy(ch * .09)] : [hx(pad + 28), hx(cw - 28), hy(ch * .93), hy(ch * .08)])
+  const boxOf = k => wide ? (k === "key" ? [hx(pad + (cw - pad) * .28), hx(pad + (cw - pad) * .8), hy(ch * .66), hy(ch * .3)] : k === "end" ? [hx(pad + 40), hx(cw - 24), hy(ch * .97), hy(ch * .09)] : [hx(pad + 28), hx(cw - 28), hy(ch * .93), hy(ch * .08)])
     : (k === "key" ? [hx(cw * .24), hx(cw * .76), hy(ch * .44), hy(ch * .16)] : k === "scr" ? [hx(cw * .03), hx(cw * .97), hy(ch * .52), hy(ch * .1)] : [hx(cw * .04), hx(cw * .96), hy(ch * .53), hy(ch * .1)]);
   fits = CAMS.map(k => fitTo(SETS[k[3]], ...axes(k[1], k[2]), boxOf(k[3])));
   if (changed) { canvas.width = W; canvas.height = H; if (VP) render(shown, still ? 2.2 : (performance.now() - t0) / 1000, 0); }   // 改大小會清空畫布，當場補畫，才不會閃一下黑
@@ -420,41 +389,36 @@ function render(c, T, dt) {
   const hotP = kp([keys[HOT].x, .62, keys[HOT].z]);
 
   /* 螢幕和人：第二幕才從地面升上來 */
-  const rise = ss(1.62, 2.12, c), low = (1 - rise) * -13; const mp = V.add(MON.pos, [0, low, 0]);
+  const rise = ss(1.62, 2.12, c), low = (1 - rise) * -24; const mp = V.add(MON.pos, [0, low, 0]);
   if (rise > 0) {
-    box(mp, ID, MON.half, .16, COL.dark, { rough: .3 });
-    box(V.add(mp, [0, 0, -.2]), ID, [MON.half[0] - .5, MON.half[1] - .5, .12], .12, COL.body, { rough: .35 });
-    box(V.add(mp, [0, .2, -.34]), Q.axis(0, 1, 0, Math.PI), [.62, .62, .03], .03, COL.hot, { glyph: glyphs.mic, front: true, rough: .4 });
-    box(V.add(mp, [0, -3.3, -.45]), Q.axis(1, 0, 0, -.1), [.55, 1.35, .1], .09, COL.body, { rough: .3 });
-    box([0, .1 + low, -6.9], ID, [2.1, .1, 1.3], .09, COL.body, { rough: .3 });
+    box(mp, ID, MON.half, .22, COL.dark, { rough: .3 });
+    box(V.add(mp, [0, 0, -.28]), ID, [MON.half[0] - .8, MON.half[1] - .8, .18], .18, COL.body, { rough: .35 });
+    box(V.add(mp, [0, .3, -.48]), Q.axis(0, 1, 0, Math.PI), [1, 1, .04], .04, COL.hot, { glyph: glyphs.mic, front: true, rough: .4 });
+    box(V.add(mp, [0, -5.2, -.75]), Q.axis(1, 0, 0, -.1), [.9, 2.5, .15], .14, COL.body, { rough: .3 });
+    box([0, .15 + low, -10.8], ID, [3.4, .15, 2.1], .14, COL.body, { rough: .3 });
   }
 
-  /* 五官和手：右手按著說話鍵，放開時抬起來；講話時嘴巴會動 */
-  const talk = (ss(2.0, 2.2, c) * (1 - ss(2.98, 3.06, c)) + ss(4.1, 4.2, c) * (1 - ss(4.9, 5.0, c))) * (still ? .8 : 1), nod = still ? 0 : talk * Math.sin(T * 3.1) * .05, mo = talk * voice(T);
-  const my = MAN[1] + 1.05 + low;
-  if (rise > 0) {
-    const f = (x, y, z, h, rr, col, q = ID) => box([x, my + nod + y, MAN[2] + z], q, h, rr, col, { rough: .45 }), blink = still ? 1 : T % 3.7 < .13 ? .12 : 1;
-    for (const e of [-1, 1]) { f(e * .6, 5.36, -1.665, [.105, .17 * blink + .01, .07], .07, COL.ink); f(e * .62, 5.76, -1.6, [.25, .045, .07], .045, COL.hair, Q.axis(0, 0, 1, e * .07)); }
-    f(0, 4.47, -1.56, [.27 - mo * .06, .045 + mo * .17, .09], .09, COL.lip);
-    const limb = (p, q, rr, col) => { const d = V.sub(q, p), l = Math.hypot(...d), u = V.mul(d, 1 / l), ax = V.cross([0, 1, 0], u), w = 1 + u[1], m = Math.hypot(...ax, w) || 1; box(V.mul(V.add(p, q), .5), [ax[0] / m, ax[1] / m, ax[2] / m, w / m], [rr, l / 2 + rr, rr], rr, col, { rough: .7 }); };
-    const arm = (sh, hd, pole) => { const L1 = 3.3, L2 = 3.5, d = V.sub(hd, sh), l = Math.min(Math.hypot(...d), L1 + L2 - .01), u = V.norm(d), x = (L1 * L1 - L2 * L2 + l * l) / (2 * l), hgt = Math.sqrt(Math.max(0, L1 * L1 - x * x)), pl = V.norm(V.sub(pole, V.mul(u, V.dot(pole, u)))), e = V.add(sh, V.add(V.mul(u, x), V.mul(pl, hgt))); e[1] = Math.max(e[1], .62 + low);
-      limb(sh, e, .62, COL.shirt); limb(e, V.mix(e, hd, .86), .5, COL.shirt); limb(V.mix(e, hd, .84), hd, .36, COL.skin); return V.norm(V.sub(hd, e)); };
-    const up = ss(2.98, 3.12, c) * 1.5 + ss(3.05, 3.4, c) * 1.2 - ss(3.7, 4.05, c) * 2.1, tip = [hotP[0], .98 - down * .2 + up + low, 3.1 + up * .55], hand = [tip[0] - .1, tip[1] + .55, tip[2] + 1.5];
-    arm([2.3, my + 2.0, MAN[2] + .3], hand, [1, -.5, .3]); arm([-2.3, my + 2.0, MAN[2] + .3], [-3.2, .6 + low, 5.5], [-1, -.4, .3]);
-    box(V.add(hand, [0, -.08, -.42]), Q.axis(1, 0, 0, -.25), [.42, .22, .56], .21, COL.skin, { rough: .55 }); limb(V.add(hand, [.12, -.12, -.8]), V.add(tip, [0, .14, .1]), .15, COL.skin);
-    for (const x of [-.2, .02 + .3]) if (x < 0) limb(V.add(hand, [x, -.12, -.8]), V.add(hand, [x, -.42, -1.15]), .15, COL.skin);
-    box([-3.2, .32 + low, 5.0], ID, [.44, .2, .66], .19, COL.skin, { rough: .55 });
+  /* 人：右手食指按著說話鍵，放開時兩手抬起來讓鍵盤跳；講話時嘴巴會動 */
+  const talk = (ss(2.0, 2.2, c) * (1 - ss(2.98, 3.06, c)) + ss(4.1, 4.2, c) * (1 - ss(4.9, 5.0, c))) * (still ? .8 : 1), mo = talk * voice(T);
+  const here = ss(1.8, 2.06, c) * (1 - ss(4.66, 4.84, c)); let mouth = [1, 15, 9], bones = null;   // 第二幕淡入，會議錄完就退場
+  if (man && here > 0) {
+    const up = ss(2.98, 3.12, c) * 1.9 + ss(3.05, 3.4, c) * 1.6 - ss(3.7, 4.05, c) * 3.3, at = [hotP[0] - man.tipR[0], .9 - man.tipR[1], hotP[2] - .05 - man.tipR[2]];
+    const lift = (tip, el, dy) => Math.asin(clamp(dy / Math.hypot(tip[1] - el[1], tip[2] - el[2]), -.5, .7));   // 手肘轉多少，指尖才會到那個高度
+    const nod = still ? 0 : talk * Math.sin(T * 3.1) * .025 + Math.sin(T * .9) * .008, turn = still ? 0 : talk * Math.sin(T * 1.3) * .035 + Math.sin(T * .55) * .015;
+    const qh = Q.mul(Q.axis(0, 1, 0, turn), Q.axis(1, 0, 0, nod));
+    bones = { at, q: [Q.axis(1, 0, 0, lift(man.tipR, man.elbowR, .2 - down * .2 + up)), Q.axis(1, 0, 0, lift(man.tipL, man.elbowL, .12 + up * .92)), qh, Q.axis(1, 0, 0, -mo * man.jawMax)] };
+    mouth = V.add(at, V.add(man.neck, Q.rot(qh, V.sub(man.mouth, man.neck))));
   }
 
   /* 聲波：從嘴巴流進被按住的鍵 */
   const flow = ss(2.02, 2.3, c) * (1 - ss(3.0, 3.1, c)), meet = ss(4.05, 4.2, c) * (1 - ss(4.45, 4.6, c));
   if (flow > 0 || meet > 0) {
-    const N = meet > 0 ? 76 : 52, k = Math.max(flow, meet), end = meet > 0 ? V.add(MON.pos, [0, -.4, .4]) : hotP, a = MOUTH, m = [(a[0] + end[0]) / 2, Math.max(a[1], end[1]) + (meet > 0 ? 2.6 : 2.2), (a[2] + end[2]) / 2];
+    const N = meet > 0 ? 76 : 52, k = Math.max(flow, meet), end = meet > 0 ? V.add(MON.pos, [0, -.4, .4]) : hotP, a = mouth, m = [(a[0] + end[0]) / 2, Math.max(a[1], end[1]) + (meet > 0 ? 3.4 : 2.2), (a[2] + end[2]) / 2];
     for (let i = 0; i < N; i++) {
       const u = (i + .5) / N, w = 1 - u, p = [0, 1, 2].map(q => w * w * a[q] + 2 * w * u * m[q] + u * u * end[q]);
-      const env = Math.sin(Math.PI * clamp(u * 1.02)) ** .6, h = (.07 + .72 * voice(T - u * 1.5 - (i % 2) * (meet > 0 ? .9 : 0)) * (.62 + .38 * Math.abs(Math.sin(i * 2.4)))) * env * k;
+      const env = Math.sin(Math.PI * clamp(u * 1.02)) ** .6, h = (.1 + 1.15 * voice(T - u * 1.5 - (i % 2) * (meet > 0 ? .9 : 0)) * (.62 + .38 * Math.abs(Math.sin(i * 2.4)))) * env * k;
       const mk = meet > 0 ? [i % 2 ? .9 : -.9, 0, 0] : [0, 0, 0];
-      box(V.add(p, V.mul(mk, Math.sin(Math.PI * u) * 1.1)), ID, [.055, Math.max(.05, h), .055], .054, meet > 0 && i % 2 ? COL.green : V.mix(COL.red, COL.green, ss(.35, .9, u)), { rough: .5, glow: .5 * k });
+      box(V.add(p, V.mul(mk, Math.sin(Math.PI * u) * 1.5)), ID, [.085, Math.max(.08, h), .085], .084, meet > 0 && i % 2 ? COL.green : V.mix(COL.red, COL.green, ss(.35, .9, u)), { rough: .5, glow: .5 * k });
     }
   }
 
@@ -464,10 +428,10 @@ function render(c, T, dt) {
     const cut = CUT.has(i), s = i / RN * .6, u = clamp((fly - s) / .38), slot = cut ? -1 : kept++;
     if (!cut && u >= 1) landed++; if (fly <= 0 || u <= 0 || u >= 1) return;
     const cx = (174 + (slot + .5) * 26) / 520 - 1, cy = 1 - 236 / 300;
-    const to = cut ? [(i % 2 ? 2.4 : -2.2) + i * .12, .4, -1.6 - (i % 3)] : [MON.pos[0] + cx * 5.06, MON.pos[1] + cy * 2.92, MON.pos[2] + .22];
-    const e = cut ? u : mix(u, ss(0, 1, u), .7), w = 1 - e, top = [mix(hotP[0], to[0], .4) + Math.sin(i * 2.1) * 1.4, cut ? 8.2 : 9.4 + Math.sin(i * 1.3) * .8, mix(hotP[2], to[2], .42)];
+    const to = cut ? [(i % 2 ? 2.4 : -2.2) + i * .12, .4, -1.6 - (i % 3)] : [MON.pos[0] + cx * MON.scr[0], MON.pos[1] + cy * MON.scr[1], MON.pos[2] + .3];
+    const e = cut ? u : mix(u, ss(0, 1, u), .7), w = 1 - e, top = [mix(hotP[0], to[0], .4) + Math.sin(i * 2.1) * 1.4, cut ? 8.2 : 11.5 + Math.sin(i * 1.3) * 1.1, mix(hotP[2], to[2], .42)];
     const p = [0, 1, 2].map(q => w * w * hotP[q] + 2 * w * e * top[q] + e * e * to[q]), grow = ss(0, .16, u) * (cut ? 1 - ss(.86, 1, u) : 1);
-    const spin = Q.mul(Q.axis(0, 1, 0, (1 - e) * (1.1 + Math.sin(i) * .7)), Q.axis(1, 0, 0, cut ? -u * 5.5 : -(1 - e) * 1.2)), sz = mix(.52, .184, cut ? 0 : e) * grow;
+    const spin = Q.mul(Q.axis(0, 1, 0, (1 - e) * (1.1 + Math.sin(i) * .7)), Q.axis(1, 0, 0, cut ? -u * 5.5 : -(1 - e) * 1.2)), sz = mix(.52, .3, cut ? 0 : e) * grow;
     if (sz > .02) box(p, spin, [sz, sz, .06], .05, cut ? COL.red : COL.paper, { glyph: glyphs["c" + ch], front: true, rough: .6, glow: cut ? .16 : .34 * dark });
   });
 
@@ -481,27 +445,33 @@ function render(c, T, dt) {
   const onA = FLOW[Math.max(0, fi - 1)][0], onB = FLOW[fi][0], swap = fi ? ss(0, fi === 1 || fi === 4 ? .05 : .018, c - FLOW[fi][1]) : 1;
 
   /* ── 畫 ── */
-  const sunAz = at(j => CAMS[j][4]), sun = V.norm([Math.sin(sunAz) * .62, 1.05, Math.cos(sunAz) * .62]), R = mix(9.2, 13.6, rise), focus = [0, 1.5, mix(.6, 1.6, rise)];
+  const sunAz = at(j => CAMS[j][4]), sun = V.norm([Math.sin(sunAz) * .62, 1.05, Math.cos(sunAz) * .62]), R = mix(9.2, 21, rise), focus = [0, mix(1.5, 5, rise), mix(.6, 3.5, rise)];
   const LVP = mat.mul(mat.ortho(R, 1, 90), mat.look(V.add(focus, V.mul(sun, 45)), focus, [0, 0, 1]));
   gl.bindBuffer(gl.ARRAY_BUFFER, instBuf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, inst.subarray(0, count * STRIDE));
   gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1.5, 3);
   gl.bindFramebuffer(gl.FRAMEBUFFER, shFbo); gl.viewport(0, 0, SM, SM); gl.clear(gl.DEPTH_BUFFER_BIT);
   gl.useProgram(P.boxD.p); gl.uniformMatrix4fv(P.boxD.u.uVP, false, LVP); gl.bindVertexArray(boxVAO); gl.drawElementsInstanced(gl.TRIANGLES, boxGeo.i.length, gl.UNSIGNED_SHORT, 0, count);
-  const body = [[bust.shirt, COL.shirt, 0], [bust.skin, COL.skin, nod], [bust.hair, COL.hair, nod]];
-  if (rise > 0) { gl.useProgram(P.meshD.p); gl.uniformMatrix4fv(P.meshD.u.uVP, false, LVP); for (const [m, , y] of body) { gl.uniform4f(P.meshD.u.uPlace, MAN[0], my + y, MAN[2], 0); gl.bindVertexArray(m.vao); gl.drawElements(gl.TRIANGLES, m.n, gl.UNSIGNED_INT, 0); } }
+  const drawMan = (pr, vp) => { const u = pr.u; gl.uniformMatrix4fv(u.uVP, false, vp); gl.uniform3fv(u.uLo, man.lo); gl.uniform3fv(u.uSz, man.sz); gl.uniform3fv(u.uAt, bones.at);
+    gl.uniform3fv(u["uPv[0]"], [...man.elbowR, ...man.elbowL, ...man.neck, ...man.jaw]); gl.uniform4fv(u["uRt[0]"], bones.q.flat()); gl.bindVertexArray(man.vao); gl.drawElements(gl.TRIANGLES, man.ni, gl.UNSIGNED_SHORT, 0); };
+  if (bones) { gl.useProgram(P.manD.p); gl.uniform1f(P.manD.u.uA, here); drawMan(P.manD, LVP); }
   gl.disable(gl.POLYGON_OFFSET_FILL); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H);
 
   const paper = [250, 251, 246].map(x => x / 255), night = [13, 34, 25].map(x => x / 255), bg = V.mix(paper, night, dark);
   gl.clearColor(bg[0], bg[1], bg[2], 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-  const L = { uEye: eye, uSun: sun, uSunCol: V.mix(V.mul([2.75, 2.7, 2.55], 1 - .3 * rise), [.98, 1.12, 1.02], dark), uSky: V.mix([.84, .88, .9], [.13, .22, .185], dark), uGround: V.mix([.5, .5, .45], [.03, .06, .045], dark), uGlowPos: V.add(mp, [0, 0, 1.6]), uGlowCol: V.mul([.95, 1.1, .98], dark * rise * at(j => CAMS[j][0] < 4 ? 1.05 : .7)) };
+  const L = { uEye: eye, uSun: sun, uSunCol: V.mix(V.mul([2.75, 2.7, 2.55], 1 - .3 * rise), [.98, 1.12, 1.02], dark), uSky: V.mix([.84, .88, .9], [.13, .22, .185], dark), uGround: V.mix([.5, .5, .45], [.03, .06, .045], dark), uGlowPos: V.add(mp, [0, 0, 3]), uGlowCol: V.mul([.95, 1.1, .98], dark * rise * at(j => CAMS[j][0] < 4 ? 1.05 : .7)) };
   const lit = pr => { gl.useProgram(pr.p); const u = pr.u; if (u.uVP) gl.uniformMatrix4fv(u.uVP, false, VP); for (const k in L) if (u[k]) gl.uniform3fv(u[k], L[k]); if (u.uShadowM) gl.uniformMatrix4fv(u.uShadowM, false, LVP); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, shTex); if (u.uShadow) gl.uniform1i(u.uShadow, 1); if (u.uShadowR) gl.uniform1f(u.uShadowR, .5 / R); gl.activeTexture(gl.TEXTURE0); return u; };
   let u = lit(P.floor); gl.uniform3fv(u.uBg, bg); gl.uniform1f(u.uDark, dark); gl.uniform4f(u.uPlace, 0, 0, 0, 0); gl.uniform2f(u.uGridO, target[0], target[2]);
-  const hgt = KB.pos[1]; gl.uniform4fv(u["uBlob[0]"], [KB.pos[0], KB.pos[2], 7.6, 3.1, 0, -6.9, 2.1 * rise, 1.3, 0, MAN[2] + .6, 3.4 * rise, 1.4, 0, 0, 0, 0]); gl.uniform1fv(u["uBlobS[0]"], [.6 + hgt * 1.15, .7, 1.5, 1]);
+  const hgt = KB.pos[1]; gl.uniform4fv(u["uBlob[0]"], [KB.pos[0], KB.pos[2], 7.6, 3.1, 0, -10.8, 3.4 * rise, 2.1, 2.1, 10.4, 4.6 * here, 2.6, 0, 0, 0, 0]); gl.uniform1fv(u["uBlobS[0]"], [.6 + hgt * 1.15, 1, 2.6, 1]);
   gl.disable(gl.CULL_FACE); gl.bindVertexArray(quadVAO); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   gl.enable(gl.CULL_FACE); u = lit(P.box); gl.bindTexture(gl.TEXTURE_2D, atlasTex); gl.uniform1i(u.uAtlas, 0); gl.bindVertexArray(boxVAO); gl.drawElementsInstanced(gl.TRIANGLES, boxGeo.i.length, gl.UNSIGNED_SHORT, 0, count);
   if (rise > 0) {
-    u = lit(P.mesh); for (const [m, col, y] of body) { gl.uniform4f(u.uPlace, MAN[0], my + y, MAN[2], 0); gl.uniform3fv(u.uBase, col); gl.bindVertexArray(m.vao); gl.drawElements(gl.TRIANGLES, m.n, gl.UNSIGNED_INT, 0); }
-    const sc = V.add(mp, [0, 0, .175]), HS = [5.06, 2.92];
+    if (bones) {
+      u = lit(P.man); gl.uniform3fv(u.uSunCol, V.mix(L.uSunCol, [1.5, 1.36, 1.2], dark)); gl.uniform3fv(u.uSky, V.mix(L.uSky, [.17, .2, .19], dark)); gl.uniform3fv(u.uGlowCol, V.mul([2.7, 2.62, 2.45], dark * rise)); gl.uniform1f(u.uA, here);   // 皮膚用中性光，不然會偏綠
+      gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, man.normal); gl.uniform1i(u.uNor, 2); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, man.color); gl.uniform1i(u.uTex, 0);
+      if (here < 1) { gl.colorMask(false, false, false, false); drawMan(P.man, VP); gl.colorMask(true, true, true, true); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthFunc(gl.LEQUAL); }   // 先畫深度，淡入時才不會看到身體裡面
+      drawMan(P.man, VP); gl.disable(gl.BLEND); gl.depthFunc(gl.LESS);
+    }
+    const sc = V.add(mp, [0, 0, .235]), HS = MON.scr;
     gl.useProgram(P.screen.p); u = P.screen.u; gl.uniformMatrix4fv(u.uVP, false, VP); gl.uniform3fv(u.uEye, eye); gl.uniform3fv(u.uC, sc); gl.uniform4fv(u.uQ, ID); gl.uniform2fv(u.uH, HS); gl.uniform1f(u.uMix, swap);
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tex[onB] || blank); gl.uniform1i(u.uTex2, 1); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex[onA] || blank); gl.uniform1i(u.uTex, 0); gl.bindVertexArray(quadVAO); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     if (tex.sprites && tex[onB]) {

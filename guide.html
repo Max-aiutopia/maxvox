@@ -50,6 +50,7 @@ a:hover { text-decoration-thickness: 2px; }
 img { max-width: 100%; display: block; }
 h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.25; margin: 0; text-wrap: balance; letter-spacing: .01em; }
 p { margin: 0; text-wrap: pretty; }
+.ph { display: inline-block; }   /* 一小句一塊，換行只換在標點後面；Safari 也一樣 */
 h1, h2, h3, p, dt, dd, li, summary, figcaption { word-break: keep-all; overflow-wrap: anywhere; }
 .wrap { width: min(1180px, 100% - 32px); margin-inline: auto; }
 .svg-ico { width: 20px; height: 20px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }

@@ -50,6 +50,7 @@ a:hover { text-decoration-thickness: 2px; }
 img { max-width: 100%; display: block; }
 h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.25; margin: 0; text-wrap: balance; letter-spacing: .01em; }
 p { margin: 0; text-wrap: pretty; }
+.ph { display: inline-block; }   /* 一小句一塊，換行只換在標點後面；Safari 也一樣 */
 h1, h2, h3, p, dt, dd, li, summary, figcaption { word-break: keep-all; overflow-wrap: anywhere; }
 .wrap { width: min(1180px, 100% - 32px); margin-inline: auto; }
 .svg-ico { width: 20px; height: 20px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -303,8 +304,8 @@ body { overflow-x: clip; }
 .pin { position: sticky; top: 0; height: 100vh; height: 100svh; margin-bottom: -100vh; margin-bottom: -100svh; overflow: hidden; background: var(--paper); }
 .night .pin { background: #0D2219; }
 /* 字後面的底：從左邊（直的畫面從下面）淡出，字壓在 3D 上也看得清楚 */
-.pin::before, .pin::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; --e: calc(var(--side) + clamp(28px, 4vw, 76px) + min(29vw, 460px)); background: linear-gradient(90deg, rgba(250, 251, 246, .94) calc(var(--e) - 150px), rgba(250, 251, 246, 0) calc(var(--e) + 70px)); opacity: calc(1 - var(--n, 0)); }
-.pin::after { background: linear-gradient(90deg, rgba(13, 34, 25, .94) calc(var(--e) - 150px), rgba(13, 34, 25, 0) calc(var(--e) + 70px)); opacity: var(--n, 0); }
+.pin::before, .pin::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; --e: calc(var(--side) + clamp(28px, 4vw, 76px) + min(29vw, 460px)); background: linear-gradient(90deg, rgba(250, 251, 246, 1) calc(var(--e) - 150px), rgba(250, 251, 246, 0) calc(var(--e) + 70px)); opacity: calc(1 - var(--n, 0)); }
+.pin::after { background: linear-gradient(90deg, rgba(13, 34, 25, 1) calc(var(--e) - 150px), rgba(13, 34, 25, 0) calc(var(--e) + 70px)); opacity: var(--n, 0); }
 #stage { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; transition: opacity 160ms ease; }
 .beat { position: relative; height: 190vh; pointer-events: none; }
 .beat.one { height: 170vh; }
@@ -433,7 +434,7 @@ footer .wrap { width: auto; margin: 0; padding: 0 clamp(20px, 3vw, 48px); }
       <div class="cue">
         <div>
           <h1><span>按住說話，</span><span>放開就貼上文字</span></h1>
-          <p class="say2">辨識在你自己的電腦上跑，錄音不會上傳。<span class="nw">回 LINE、</span>寫信、記筆記，能打字的地方都能用。</p>
+          <p class="say2"><span class="ph">辨識在你自己的電腦上跑，</span><span class="ph">錄音不會上傳。</span><span class="ph">回 LINE、寫信、記筆記，</span><span class="ph">能打字的地方都能用。</span></p>
           <div class="actions"><a class="btn" href="https://github.com/Max-aiutopia/maxvox/releases/latest/download/MaxVox.zip">
             <svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
             下載 Mac 版
@@ -453,7 +454,7 @@ footer .wrap { width: auto; margin: 0; padding: 0 clamp(20px, 3vw, 48px); }
       <div class="cue">
         <div>
           <h2><span>按住</span><span>右邊那顆鍵</span></h2>
-          <p class="say2"><span class="nw">Mac 按右 option，</span><span class="nw">Windows 按右 Ctrl。</span>不用切視窗，游標留在原位，說話鍵能換。</p>
+          <p class="say2"><span class="ph">Mac 按右 option，</span><span class="ph">Windows 按右 Ctrl。</span><span class="ph">不用切視窗，</span><span class="ph">游標留在原位，</span><span class="ph">說話鍵能換。</span></p>
           <div class="levels" role="group" aria-label="換成哪一種鍵盤"><button type="button" data-os="mac" aria-pressed="true">Mac</button><button type="button" data-os="win" aria-pressed="false">Windows</button></div>
         </div>
         <img class="poster" src="assets/poster/2.webp" width="1200" height="900" loading="lazy" alt="">
@@ -464,7 +465,7 @@ footer .wrap { width: auto; margin: 0; padding: 0 clamp(20px, 3vw, 48px); }
       <div class="cue">
         <div>
           <h2><span>照平常</span><span>講話就好</span></h2>
-          <p class="say2">像平常一樣自然開口就好，講錯了直接改口也沒關係，聲音全都留在這台電腦上辨識。</p>
+          <p class="say2"><span class="ph">像平常一樣自然開口就好，</span><span class="ph">講錯了直接改口也沒關係，</span><span class="ph">聲音全都留在這台電腦上辨識。</span></p>
         </div>
         <img class="poster" src="assets/poster/3.webp" width="1200" height="900" loading="lazy" alt="">
       </div>
@@ -474,7 +475,7 @@ footer .wrap { width: auto; margin: 0; padding: 0 clamp(20px, 3vw, 48px); }
       <div class="cue">
         <div>
           <h2><span>放開鍵</span><span>就貼上</span></h2>
-          <p class="say2">放開就貼，通常半秒到一秒。開中度整理會自動拿掉贅字和改口，要登入並用自己的 Claude 金鑰。</p>
+          <p class="say2"><span class="ph">放開就貼，</span><span class="ph">通常半秒到一秒。</span><span class="ph">開中度整理會自動拿掉贅字和改口，</span><span class="ph">要登入並用自己的 Claude 金鑰。</span></p>
         </div>
         <img class="poster" src="assets/poster/4.webp" width="1200" height="900" loading="lazy" alt="">
       </div>
@@ -484,7 +485,7 @@ footer .wrap { width: auto; margin: 0; padding: 0 clamp(20px, 3vw, 48px); }
       <div class="cue">
         <div>
           <h2><span>開會錄音</span><span>轉成逐字稿</span></h2>
-          <p class="say2">按 <kbd>⌃⌥M</kbd><span class="nw">（Windows：<kbd>Alt+Shift+M</kbd>），</span>錄雙方聲音，標出我和對方，開始前先跟對方說。</p>
+          <p class="say2"><span class="ph">按 <kbd>⌃⌥M</kbd></span><span class="ph">（Windows：<kbd>Alt+Shift+M</kbd>），</span><span class="ph">錄雙方聲音，</span><span class="ph">標出我和對方，</span><span class="ph">開始前先跟對方說。</span></p>
         </div>
         <img class="poster" src="assets/poster/5.webp" width="1200" height="900" loading="lazy" alt="">
       </div>
@@ -494,7 +495,7 @@ footer .wrap { width: auto; margin: 0; padding: 0 clamp(20px, 3vw, 48px); }
       <div class="cue">
         <div>
           <h2><span>紀錄留在</span><span>自己的電腦</span></h2>
-          <p class="say2">紀錄、錄音和字典都只存在你自己的電腦上。目前免費，Mac 和 Windows 都有。</p>
+          <p class="say2"><span class="ph">紀錄、錄音和字典都只存在你自己的電腦上。</span><span class="ph">目前免費，</span><span class="ph">Mac 和 Windows 都有。</span></p>
         </div>
         <img class="poster" src="assets/poster/6.webp" width="1200" height="900" loading="lazy" alt="">
       </div>
