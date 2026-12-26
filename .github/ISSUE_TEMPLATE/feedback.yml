@@ -1,0 +1,44 @@
+name: 問題回饋
+description: 用 MaxVox 遇到問題，或想到可以怎麼改
+title: "[回饋] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        謝謝你幫忙試用。**這裡寫的內容所有人都看得到**，請不要貼 API 金鑰、密碼，也不要貼你講話的內容。
+  - type: dropdown
+    id: platform
+    attributes:
+      label: 你用的是哪一版？
+      options:
+        - Windows 1.0
+        - Mac 1.1
+        - Mac 1.0
+        - 其他（寫在下面）
+    validations:
+      required: true
+  - type: input
+    id: computer
+    attributes:
+      label: 你的電腦
+      description: 系統版本和顯示卡，知道多少寫多少。
+      placeholder: 例如：Windows 11、RTX 4060；或 MacBook Air M2、macOS 15.2
+  - type: textarea
+    id: problem
+    attributes:
+      label: 遇到什麼問題？
+      description: 在哪個 app 裡、做了什麼、結果怎樣、你原本以為會怎樣。
+      placeholder: 例如：在 LINE 裡按住右 Ctrl 講話，放開之後字沒有貼上，但首頁看得到那一句。
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: 你覺得可以怎麼修？（選填）
+      description: 想法、別的軟體怎麼做、查到的原因、程式碼都可以。
+  - type: textarea
+    id: extra
+    attributes:
+      label: 截圖或紀錄（選填）
+      description: |
+        圖片可以直接拖進來。Windows 的紀錄在 %LOCALAPPDATA%\MaxVox\logs\app.log，只有時間、長度和錯誤訊息，沒有你講的內容；錯誤訊息裡可能有你的電腦使用者名稱，貼之前先看一眼。
