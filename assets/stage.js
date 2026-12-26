@@ -6,7 +6,10 @@ const canvas = document.getElementById("stage");
 if (!canvas) return;
 const story = document.getElementById("story"), pinEl = canvas.parentElement;
 const gl = canvas.getContext("webgl2", { antialias: true, alpha: false, powerPreference: "high-performance" });
-if (!gl) { document.documentElement.classList.add("no-stage"); return; }
+/* 瀏覽器沒有開 3D（例如 Chrome 關掉「圖形加速」）：改播預先畫好的連續畫面；連那個都載不到才用靜態圖 */
+let dead = false;
+const film = () => { if (dead) return; dead = true; const s = document.createElement("script"); s.src = "assets/film.js"; s.onerror = () => { document.documentElement.classList.remove("has-stage"); document.documentElement.classList.add("no-stage"); }; document.head.append(s); };
+if (!gl) { film(); return; }
 
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("shot");
 const phone = matchMedia("(max-width: 760px)");
@@ -178,7 +181,7 @@ function program(vs, fs) {
 let P;
 try {
   P = { box: program(BOX_VS, BOX_FS), man: program(MAN_VS, MAN_FS), floor: program(FLOOR_VS, FLOOR_FS), screen: program(SCREEN_VS, SCREEN_FS), over: program(OVER_VS, OVER_FS), boxD: program(BOX_VS, DEPTH_FS), manD: program(MAN_VS, FADE_FS) };
-} catch (e) { console.error("3D 舞台沒有開啟：", e.message); document.documentElement.classList.add("no-stage"); return; }
+} catch (e) { console.error("3D 舞台沒有開啟：", e.message); film(); return; }
 
 /* ───────── 圓角方塊（每個實例自己的大小和圓角） ───────── */
 const boxGeo = (() => {
@@ -338,9 +341,9 @@ function resize() {
   const r = canvas.getBoundingClientRect(); if (!r.width || !r.height) return; dpr = Math.min(devicePixelRatio || 1, 2) * quality; if (r.width * r.height * dpr * dpr > 5.2e6) dpr = Math.sqrt(5.2e6 / (r.width * r.height));
   const w = Math.round(r.width * dpr), h = Math.round(r.height * dpr), changed = canvas.width !== w || canvas.height !== h; W = w; H = h; vh = canvas.clientHeight || innerHeight;
   tops = [...story.querySelectorAll(".beat")].map(b => { const q = b.getBoundingClientRect(); return [q.top + scrollY, q.height]; });
-  const cw = W / dpr, ch = H / dpr, wide = cw >= 1100 || cw / ch > 1, pad = window.__poster ? 0 : cw >= 1100 ? 236 + clamp(cw * .04, 28, 76) + Math.min(cw * .29, 460) : wide ? clamp(cw * .05, 20, 56) + Math.min(cw * .36, 400) : 0;
+  const cw = W / dpr, ch = H / dpr, wide = cw >= 1100 || cw / ch > 1, R = window.__film ? cw * 1164 / 1600 : cw, pad = window.__film ? cw * 436 / 1600 : window.__poster ? 0 : cw >= 1100 ? 236 + clamp(cw * .04, 28, 76) + Math.min(cw * .29, 460) : wide ? clamp(cw * .05, 20, 56) + Math.min(cw * .36, 400) : 0;
   const hx = x => (x - cw / 2) / (ch / 2), hy = y => (ch / 2 - y) / (ch / 2);   // 畫面像素 → 半個畫面高
-  const boxOf = k => wide ? (k === "key" ? [hx(pad + (cw - pad) * .28), hx(pad + (cw - pad) * .8), hy(ch * .66), hy(ch * .3)] : k === "end" ? [hx(pad + 40), hx(cw - 24), hy(ch * .97), hy(ch * .09)] : [hx(pad + 28), hx(cw - 28), hy(ch * .93), hy(ch * .08)])
+  const boxOf = k => wide ? (k === "key" ? [hx(pad + (R - pad) * .28), hx(pad + (R - pad) * .8), hy(ch * .66), hy(ch * .3)] : k === "end" ? [hx(pad + 40), hx(R - 24), hy(ch * .97), hy(ch * .09)] : [hx(pad + 28), hx(R - 28), hy(ch * .93), hy(ch * .08)])
     : (k === "key" ? [hx(cw * .24), hx(cw * .76), hy(ch * .44), hy(ch * .16)] : k === "scr" ? [hx(cw * .03), hx(cw * .97), hy(ch * .52), hy(ch * .1)] : [hx(cw * .04), hx(cw * .96), hy(ch * .53), hy(ch * .1)]);
   fits = CAMS.map(k => fitTo(SETS[k[3]], ...axes(k[1], k[2]), boxOf(k[3])));
   if (changed) { canvas.width = W; canvas.height = H; if (VP) render(shown, still ? 2.2 : (performance.now() - t0) / 1000, 0); }   // 改大小會清空畫布，當場補畫，才不會閃一下黑
@@ -353,7 +356,7 @@ function scrollC() {
 }
 
 function frame(now) {
-  requestAnimationFrame(frame);
+  if (dead) return; requestAnimationFrame(frame);
   const gap = now - last, dt = Math.min(.05, gap / 1000); last = now; if (!visible || document.hidden) return;
   const want = scrollC(); seen = want; const far = Math.abs(want - shown);
   if (still || window.__snap) { shown = want; vel = 0; }
@@ -525,7 +528,7 @@ addEventListener("blur", () => keys.forEach((k, i) => press(i, false)));
 addEventListener("maxvox-os", e => { win = e.detail === "win"; drawAtlas(); dirty = true; });
 new IntersectionObserver(es => { visible = es[0].isIntersecting; dirty = true; }).observe(canvas);
 addEventListener("resize", resize); addEventListener("load", resize); new ResizeObserver(resize).observe(story); addEventListener("scroll", () => { dirty = true; }, { passive: true }); new ResizeObserver(resize).observe(canvas);
-canvas.addEventListener("webglcontextlost", e => { e.preventDefault(); document.documentElement.classList.add("no-stage"); });
+canvas.addEventListener("webglcontextlost", e => { film(); });
 drawAtlas(); document.fonts && document.fonts.load(`500 40px "Noto Sans TC"`, RAW).then(() => { drawAtlas(); dirty = true; }).catch(() => {});
 document.documentElement.classList.add("has-stage"); resize(); shown = scrollC(); render(shown, still ? 2.2 : 0, 0); requestAnimationFrame(frame);   // 先畫好第一格，畫布才不會先黑一下
 if (window.__test) window.__stage = { set(c, T = 2.2) { shown = c; vel = 0; render(c, T, .016); }, keys: keys.length, get eye() { return eye; }, get shown() { return shown; }, get quality() { return quality; } };

@@ -331,7 +331,8 @@ body { overflow-x: clip; }
 
 @media (hover: none) and (pointer: coarse) { .cue .meta.on-desk { display: none; } }
 
-/* 沒有 WebGL：用靜態圖 */
+/* 沒有 WebGL：先試預先畫好的連續畫面（film.js），載不到才用靜態圖 */
+.film .only3d { display: none; }
 .no-stage .pin { display: none; }
 .no-stage .beat, .no-stage .beat.one { height: auto; padding: 72px 0; pointer-events: auto; }
 .no-stage .beat .at { top: 0; }
@@ -446,7 +447,7 @@ footer .wrap { width: auto; margin: 0; padding: 0 clamp(20px, 3vw, 48px); }
           <p class="meta on-desk">Mac <b>1.2</b>：<span class="nw">M1 以後</span>、<span class="nw">macOS 15 以上</span><br>Windows <b>1.2</b>：<span class="nw">64 位元 Windows 10、11</span></p>
         </div>
         <img class="poster" src="assets/poster/1.webp" width="1200" height="900" loading="lazy" alt="">
-      <div class="go"><i aria-hidden="true"></i><span>往下捲，或按按看鍵盤</span><a href="#start">跳過動畫</a></div>
+      <div class="go"><i aria-hidden="true"></i><span>往下捲<span class="only3d">，或按按看鍵盤</span></span><a href="#start">跳過動畫</a></div>
       </div>
     </div>
     <div class="beat">
