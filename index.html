@@ -467,13 +467,13 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
         <details><summary>一定要註冊嗎？</summary><p>不用，選訪客模式就能直接開始。目前免費，用 Google 帳號登入也不用錢，沒有另外的密碼。</p></details>
         <details><summary>訪客和登入差在哪？</summary><p>訪客可以用按住說話、貼上、字典、片段、本機輕度整理，以及會議錄音和逐字稿，文字紀錄只看得到最新 3 則。登入後會多出中度與高度的 AI 整理、會議重點整理、問題回饋，也能看完整的文字紀錄；舊紀錄只是先藏起來，不會刪，登入就全部出現。AI 功能要用自己的 Claude 金鑰，費用付給 Anthropic。</p></details>
         <details><summary>我的 Mac 能不能用？</summary><p>需要 Apple 晶片的 Mac（M1 以後的機型，Intel 的 Mac 不行），系統要 <span class="nw">macOS 15</span> 以上，硬碟大約要有 3 GB 空間。記憶體建議 <span class="nw">16 GB</span>。</p></details>
-        <details><summary>我的 Windows 電腦能不能用？</summary><p>需要 64 位元的 Windows 10 或 11，硬碟大約要有 5 GB 空間。建議有記憶體 <span class="nw">4 GB</span> 以上的 NVIDIA 顯示卡，講完一句大約半秒到一秒就好。沒有的話也能用，只是一句要等 6 到 12 秒；可以自己申請 Groq 金鑰、打開雲端備援，之後每一句的錄音會先送到 Groq 辨識，不到 1 秒就好，沒網路時才用本機。</p></details>
+        <details><summary>我的 Windows 電腦能不能用？</summary><p>需要 64 位元的 Windows 10 或 11，硬碟大約要有 5 GB 空間。建議有記憶體 <span class="nw">4 GB</span> 以上的 NVIDIA 顯示卡，講完一句大約半秒到一秒就好。沒有的話也能用，只是一句要等 6 到 12 秒；可以自己申請 Groq 金鑰、打開雲端備援，之後每一句的錄音會先送到 Groq 辨識，通常會快很多，沒網路時才用本機。</p></details>
         <details><summary>Windows 跳出「已保護您的電腦」怎麼辦？</summary><p>這是 Windows 對還不常見的新程式的提醒，MaxVox 的 Windows 版目前沒有買程式碼簽章憑證，所以會出現。確定是從這個網頁下載的，就按「其他資訊」，再按「仍要執行」。</p></details>
         <details><summary>沒有網路可以用嗎？</summary><p>可以。第一次打開需要網路下載辨識模型（<span class="nw">約 1.6 GB</span>，Windows 有 NVIDIA 顯示卡<span class="nw">約 2.9 GB</span>），下載那一次就好，之後離線也能辨識。</p></details>
         <details><summary>會不會把我的錄音傳出去？</summary><p>只要你不自己設定 Groq 雲端備援金鑰，錄音就完全不會離開你的電腦。就算開了雲端備援，也只有電腦太忙、本機超過<span class="nw">約 2 秒</span>還沒轉好時，才會把那一句送去辨識。例外是沒有可用 NVIDIA 顯示卡的 Windows 電腦，開了之後每一句都會先送去辨識。會議錄音不會送。</p></details>
-        <details><summary>可以錄 Zoom 或 Google Meet 嗎？</summary><p>可以。MaxVox 錄的是這台電腦正在播的聲音和你的麥克風，所以 Zoom、Google Meet、Teams、LINE 通話都錄得到。Mac 第一次錄會跳出 macOS 的詢問，要按允許。只錄聲音，不錄畫面，也不會通知對方，開始錄之前記得先跟對方說。</p></details>
+        <details><summary>可以錄 Zoom 或 Google Meet 嗎？</summary><p>可以。MaxVox 錄的是這台電腦正在播的聲音和你的麥克風，所以 Zoom、Google Meet、Teams、LINE 通話都錄得到。Mac 第一次錄會跳出 macOS 的詢問，要按允許。只錄聲音，不錄畫面，也不會通知對方，開始錄之前記得先跟對方說。沒有 NVIDIA 顯示卡的 Windows 電腦也能錄，但一小時的會議大約要轉一小時。</p></details>
         <details><summary>會議的重點整理要錢嗎？</summary><p>錄音和轉逐字稿都在本機跑，不用錢，也不用金鑰。重點整理是選用的，會用你自己的 Claude API 金鑰把文字逐字稿送給 Claude，一小時的會議<span class="nw">約 US$0.05～0.1</span>，費用付給 Anthropic。預設是你在「摘要」按了才送，設定裡也可以改成轉完自動整理。</p></details>
-        <details><summary>怎麼更新到最新版？</summary><p>App 每天會自己檢查一次，有新版會跳出視窗，按一下就能更新。你也可以隨時點選單列（Windows 是右下角）的圖示，選「檢查更新…」。</p></details>
+        <details><summary>怎麼更新到最新版？</summary><p>App 每天會自己檢查一次。Mac：有新版會跳出視窗，按一下就能更新，也可以點選單列的圖示，選「檢查更新…」。</p><p>Windows：有新版時會閃一下提示。到「設定 → 關於」按更新，或在右下角的 MaxVox 圖示按右鍵，選「更新到…」。</p></details>
         <details><summary>怎麼刪除帳號？</summary><p>到「設定 → 帳號 → 刪除帳號」。你的帳號和送過的回饋會一起從資料庫刪掉，資料庫的備份最多再留 7 天。</p></details>
         <details><summary>不想用了怎麼移除？</summary><p>Mac：把「應用程式」裡的「MaxVox」拖進垃圾桶就行。如果想連資料一起清掉，去 <code>~/Library/Application Support/MaxVox</code> 把整個資料夾刪掉。</p><p>Windows：到「設定 → 應用程式 → 已安裝的應用程式」找到 MaxVox，按「解除安裝」。想連字典和紀錄一起刪，把視窗裡的那一格打勾。</p></details>
       </div>
