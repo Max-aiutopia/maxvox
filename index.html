@@ -444,7 +444,7 @@ footer .wrap { width: auto; margin: 0; padding: 0 clamp(20px, 3vw, 48px); }
             下載 Windows 版
           </a></div>
           <p class="meta only-touch">手機上沒辦法裝，請用 Mac 或 Windows 電腦打開這個網址。</p>
-          <p class="meta on-desk">Mac <b>1.2</b>：<span class="nw">M1 以後</span>、<span class="nw">macOS 15 以上</span><br>Windows <b>1.2</b>：<span class="nw">64 位元 Windows 10、11</span></p>
+          <p class="meta on-desk">Mac <b>1.3</b>：<span class="nw">M1 以後</span>、<span class="nw">macOS 15 以上</span><br>Windows <b>1.2</b>：<span class="nw">64 位元 Windows 10、11</span></p>
         </div>
         <img class="poster" src="assets/poster/1.webp?v=1ae0f970" width="1200" height="900" loading="lazy" alt="">
       <div class="go"><i aria-hidden="true"></i><span>往下捲<span class="only3d">，或按按看鍵盤</span></span><a href="#start">跳過動畫</a></div>
@@ -543,7 +543,7 @@ footer .wrap { width: auto; margin: 0; padding: 0 clamp(20px, 3vw, 48px); }
             <svg class="svg-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
             下載 Windows 版
           </a><a class="btn btn-ghost" href="guide.html">下載好之後怎麼用</a></div>
-        <p class="meta">Mac 版 <b>1.2</b>（2026-12-26，148 MB）・需要 Apple 晶片 Mac（M1 以後）、<span class="nw">macOS 15</span> 以上、<span class="nw">約 3 GB</span> 空間</p>
+        <p class="meta">Mac 版 <b>1.3</b>（2026-12-30，148 MB）・需要 Apple 晶片 Mac（M1 以後）、<span class="nw">macOS 15</span> 以上、<span class="nw">約 3 GB</span> 空間</p>
         <p class="meta">Windows 版 <b>1.2</b>（2026-12-26，134 MB）・需要 64 位元 Windows 10 或 11、<span class="nw">約 5 GB</span> 空間，建議有 NVIDIA 顯示卡（<span class="nw">4 GB</span> 以上）</p>
         <div class="phone-note only-touch">
           手機上沒辦法裝，這是電腦用的 app。請用 Mac 或 Windows 電腦打開這個網址下載。
@@ -582,7 +582,7 @@ footer .wrap { width: auto; margin: 0; padding: 0 clamp(20px, 3vw, 48px); }
         <div><dt>第一次打開</dt><dd>下載<span class="nw">約 1.6 GB</span><small>Windows 有 NVIDIA 顯示卡的話<span class="nw">約 2.9 GB</span>。下載一次就好</small></dd></div>
         <div><dt>之後</dt><dd>不用網路也能辨識</dd></div>
         <div><dt>速度</dt><dd>一句大約半秒到一秒<small>作者自己的 Mac 和 Windows 桌機（RTX 3050）實測；第一句比較慢。Windows 沒有 NVIDIA 顯示卡也能用，但一句要等 6 到 12 秒</small></dd></div>
-        <div><dt>錄音</dt><dd>不上傳<small>除非你自己開了雲端備援，見下面「隱私」</small></dd></div>
+        <div><dt>錄音</dt><dd>不上傳<small>除非你自己開了雲端備援，或派記錄員進會議，見下面「隱私」</small></dd></div>
       </dl>
     </div>
   </section>
@@ -626,7 +626,8 @@ footer .wrap { width: auto; margin: 0; padding: 0 clamp(20px, 3vw, 48px); }
           <div><dt>錄到什麼</dt><dd>對方的聲音和你的麥克風<small>Zoom、Google Meet、Teams、LINE 通話，只要從這台電腦出聲都錄得到；只錄聲音，不錄畫面</small></dd></div>
           <div><dt>逐字稿</dt><dd>標「我」和「對方」<small>對方有好幾個人時都標成「對方」，不會分是誰</small></dd></div>
           <div><dt>重點整理</dt><dd>選用，登入後用自己的 Claude API 金鑰<small>整理出重點、決定、待辦和待確認；沒金鑰也能錄音和看逐字稿</small></dd></div>
-          <div><dt>先說一聲</dt><dd>App 不會通知對方<small>開始錄音前，記得自己先跟對方講</small></dd></div>
+          <div><dt>會議記錄員</dt><dd>選用，派機器人進線上會議錄影<small>支援 Google Meet、Zoom、Teams，你不在會議裡也能錄，逐字稿會標出與會者的名字。要用自己的 Recall.ai 帳號，每小時 US$0.50，前 5 小時免費。目前 Mac 版先有，Windows 版要等 1.3，現在是 1.2</small></dd></div>
+          <div><dt>先說一聲</dt><dd>在自己電腦錄音，App 不會通知對方<small>開始錄之前，記得自己先跟對方講；記錄員會在聊天室說它正在錄影</small></dd></div>
         </dl>
       </div>
       <figure class="shot shot-wide">
@@ -678,8 +679,9 @@ footer .wrap { width: auto; margin: 0; padding: 0 clamp(20px, 3vw, 48px); }
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg><span>預設情況下，語音辨識跟輕度整理都在本機跑，錄音完全不會離開你的電腦。</span></li>
         <li class="out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9H7Z"/></svg><span>只有你主動填入自己的 Groq 金鑰並開啟雲端備援，且本機超過<span class="nw">約 2 秒</span>還沒轉好時，<em>那一句的錄音才會送到 Groq（美國）辨識。</em>Windows 電腦沒有可用的 NVIDIA 顯示卡時不一樣：設了金鑰並開著雲端備援，<em>每一句的錄音都會先送到 Groq，</em>沒網路時才用本機。</span></li>
         <li class="out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h10"/><path d="M4 18h13"/></svg><span>聽寫時，只有你主動填入自己的 Claude API 金鑰，並選了中度或高度整理，<em>辨識後的文字才會送給 Claude AI 整理。</em></span></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19a6 6 0 0 1 12 0"/><path d="M17 7a4 4 0 0 1 0 6"/><path d="M19.5 4.5a8 8 0 0 1 0 11"/></svg><span>會議錄音和逐字稿都只留在你自己的電腦上，轉成文字也在本機跑。錄音可以設定保留 30 天、90 天、永久，或轉完就刪。</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19a6 6 0 0 1 12 0"/><path d="M17 7a4 4 0 0 1 0 6"/><path d="M19.5 4.5a8 8 0 0 1 0 11"/></svg><span>用自己的電腦錄的會議，錄音和逐字稿都只留在你自己的電腦上，轉成文字也在本機跑。錄音可以設定保留 30 天、90 天、永久，或轉完就刪。</span></li>
         <li class="out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h10"/><path d="M4 18h13"/></svg><span>只有你按下整理重點，或設成轉完自動整理時，<em>會議的文字逐字稿才會用你的金鑰送給 Claude，</em>錄音不會送。</span></li>
+        <li class="out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9H7Z"/></svg><span>只有你自己貼上 Recall 金鑰、又派記錄員進會議時，<em>那場會議的影像和聲音才會存到 Recall 的伺服器。</em>MaxVox 抓回你的電腦後，就會請 Recall 刪掉那一份；沒抓回來的，7 天後由 Recall 刪掉。整個過程不經過 MaxVox 的伺服器。</span></li>
         <li class="out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9H7Z"/></svg><span>用 Google 登入時，會存你的帳號名稱、Email、Google 帳號編號、登入的版本（Mac 或 Windows），以及第一次登入和最近一次使用的時間。這只用來知道問題是誰回報的、怎麼回覆你，<em>錄音、說話內容、會議逐字稿、字典和金鑰都不會傳給 MaxVox。</em>不登入就不會存這些。</span></li>
         <li class="out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9H7Z"/></svg><span>送出問題回饋時，會存你寫的內容、軟體版本、系統版本、晶片或顯示卡型號和記憶體大小。「附上診斷資料」預設是勾選的，會再加上啟動、錯誤和時間長度的紀錄，送出前可以看全文，也可以取消勾選。</span></li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/></svg><span>這些資料放在 Cloudflare（美國公司）的資料庫，帳號資料會留到你刪除帳號為止。到軟體的「設定 → 帳號 → 刪除帳號」，就能把帳號和送過的回饋一起刪掉，資料庫的備份最多再留 7 天。</span></li>
@@ -691,15 +693,16 @@ footer .wrap { width: auto; margin: 0; padding: 0 clamp(20px, 3vw, 48px); }
     <div class="wrap">
       <h2>常見問題</h2>
       <div class="faq">
-        <details><summary>要錢嗎？</summary><p>目前免費下載使用。本機辨識和輕度整理都不用錢；如果你自己想接 Claude AI 做中高度整理（費用依用量付給 Anthropic），或接 Groq 做雲端備援（一小時錄音<span class="nw">約 US$0.04</span>），才需要自己申請金鑰並付費給他們。</p></details>
+        <details><summary>要錢嗎？</summary><p>目前免費下載使用。本機辨識和輕度整理都不用錢；如果你自己想接 Claude AI 做中高度整理（費用依用量付給 Anthropic），或接 Groq 做雲端備援（一小時錄音<span class="nw">約 US$0.04</span>），或用 Recall.ai 派記錄員進會議（每小時 <span class="nw">US$0.50</span>），才需要自己申請金鑰並付費給他們。</p></details>
         <details><summary>一定要註冊嗎？</summary><p>不用，選訪客模式就能直接開始。目前免費，用 Google 帳號登入也不用錢，沒有另外的密碼。</p></details>
-        <details><summary>訪客和登入差在哪？</summary><p>訪客可以用按住說話、貼上、字典、片段、本機輕度整理，以及會議錄音和逐字稿，文字紀錄只看得到最新 3 則。登入後會多出中度與高度的 AI 整理、會議重點整理、問題回饋，也能看完整的文字紀錄；舊紀錄只是先藏起來，不會刪，登入就全部出現。AI 功能要用自己的 Claude 金鑰，費用付給 Anthropic。</p></details>
+        <details><summary>訪客和登入差在哪？</summary><p>訪客可以用按住說話、貼上、字典、片段、本機輕度整理、會議錄音和逐字稿，也能派會議記錄員，文字紀錄只看得到最新 3 則。登入後會多出中度與高度的 AI 整理、會議重點整理、問題回饋，也能看完整的文字紀錄；舊紀錄只是先藏起來，不會刪，登入就全部出現。AI 功能要用自己的 Claude 金鑰，費用付給 Anthropic。</p></details>
         <details><summary>我的 Mac 能不能用？</summary><p>需要 Apple 晶片的 Mac（M1 以後的機型，Intel 的 Mac 不行），系統要 <span class="nw">macOS 15</span> 以上，硬碟大約要有 3 GB 空間。記憶體建議 <span class="nw">16 GB</span>。</p></details>
         <details><summary>我的 Windows 電腦能不能用？</summary><p>需要 64 位元的 Windows 10 或 11，硬碟大約要有 5 GB 空間。建議有記憶體 <span class="nw">4 GB</span> 以上的 NVIDIA 顯示卡，講完一句大約半秒到一秒就好。沒有的話也能用，只是一句要等 6 到 12 秒；可以自己申請 Groq 金鑰、打開雲端備援，之後每一句的錄音會先送到 Groq 辨識，通常會快很多，沒網路時才用本機。</p></details>
         <details><summary>Windows 跳出「已保護您的電腦」怎麼辦？</summary><p>這是 Windows 對還不常見的新程式的提醒，MaxVox 的 Windows 版目前沒有買程式碼簽章憑證，所以會出現。確定是從這個網頁下載的，就按「其他資訊」，再按「仍要執行」。</p></details>
         <details><summary>沒有網路可以用嗎？</summary><p>可以。第一次打開需要網路下載辨識模型（<span class="nw">約 1.6 GB</span>，Windows 有 NVIDIA 顯示卡<span class="nw">約 2.9 GB</span>），下載那一次就好，之後離線也能辨識。</p></details>
-        <details><summary>會不會把我的錄音傳出去？</summary><p>只要你不自己設定 Groq 雲端備援金鑰，錄音就完全不會離開你的電腦。就算開了雲端備援，也只有電腦太忙、本機超過<span class="nw">約 2 秒</span>還沒轉好時，才會把那一句送去辨識。例外是沒有可用 NVIDIA 顯示卡的 Windows 電腦，開了之後每一句都會先送去辨識。會議錄音不會送。</p></details>
+        <details><summary>會不會把我的錄音傳出去？</summary><p>只要你不自己設定 Groq 雲端備援金鑰，也不派會議記錄員，錄音就完全不會離開你的電腦。就算開了雲端備援，也只有電腦太忙、本機超過<span class="nw">約 2 秒</span>還沒轉好時，才會把那一句送去辨識。例外是沒有可用 NVIDIA 顯示卡的 Windows 電腦，開了之後每一句都會先送去辨識。用自己的電腦錄的會議不會送；派記錄員錄的，會先存在 Recall 的伺服器，抓回來就請它刪掉。</p></details>
         <details><summary>可以錄 Zoom 或 Google Meet 嗎？</summary><p>可以。MaxVox 錄的是這台電腦正在播的聲音和你的麥克風，所以 Zoom、Google Meet、Teams、LINE 通話都錄得到。Mac 第一次錄會跳出 macOS 的詢問，要按允許。只錄聲音，不錄畫面，也不會通知對方，開始錄之前記得先跟對方說。沒有 NVIDIA 顯示卡的 Windows 電腦也能錄，但一小時的會議大約要轉一小時。</p></details>
+        <details><summary>可以派機器人代替我進會議錄嗎？</summary><p>可以，用「會議記錄員」派機器人進 Google Meet、Zoom、Teams 錄影，其他平台就用「開始記錄會議」在自己的電腦錄。先到「設定 → 會議記錄員」貼上自己的 Recall.ai 金鑰，再到「會議」頁貼上會議連結，選現在或排定時間。Recall 帳號要自己開，註冊要用公司信箱（Gmail 不收），錄影每小時 <span class="nw">US$0.50</span>，照秒算，前 5 小時免費。進會議時主持人要按「允許」，等 10 分鐘沒人放行它就離開。目前 Mac 版先有，Windows 版要等 1.3，現在是 1.2。</p></details>
         <details><summary>會議的重點整理要錢嗎？</summary><p>錄音和轉逐字稿都在本機跑，不用錢，也不用金鑰。重點整理是選用的，會用你自己的 Claude API 金鑰把文字逐字稿送給 Claude，一小時的會議<span class="nw">約 US$0.05～0.1</span>，費用付給 Anthropic。預設是你在「摘要」按了才送，設定裡也可以改成轉完自動整理。</p></details>
         <details><summary>怎麼更新到最新版？</summary><p>App 每天會自己檢查一次。Mac：有新版會跳出視窗，按一下就能更新，也可以點選單列的圖示，選「檢查更新…」。</p><p>Windows：有新版時會閃一下提示。到「設定 → 關於」按更新，或在右下角的 MaxVox 圖示按右鍵，選「更新到…」。</p></details>
         <details><summary>怎麼刪除帳號？</summary><p>到「設定 → 帳號 → 刪除帳號」。你的帳號和送過的回饋會一起從資料庫刪掉，資料庫的備份最多再留 7 天。</p></details>
@@ -722,6 +725,7 @@ footer .wrap { width: auto; margin: 0; padding: 0 clamp(20px, 3vw, 48px); }
     <div class="wrap">
       <h2>版本紀錄</h2>
       <ol class="log">
+        <li><span class="ver">1.3<small>2026-12-30</small></span><p>新增「會議記錄員」（選用）：派機器人進 Google Meet、Zoom、Teams 錄影，你不在會議裡也能錄，錄完抓回這台電腦轉成逐字稿，標出每句是誰說的。要用自己的 Recall.ai 帳號，註冊要公司信箱，每小時 US$0.50 付給 Recall，前 5 小時免費；到「設定 → 會議記錄員」貼金鑰就能用。原本的會議錄音照舊，免費、不用金鑰。</p></li>
         <li><span class="ver">Windows 1.2<small>2026-12-26</small></span><p>新增會議記錄。按 Alt+Shift+M，或在「會議」頁按「開始記錄會議」，電腦播的聲音和你的麥克風都會錄下來，錄完在你的電腦上轉成逐字稿，標出「我」和「對方」，可以點時間重播、搜尋、匯出 Markdown。開始錄之前，記得先跟對方說。更新後第一次打開，會請你選「用 Google 登入」或「訪客模式」，登入不用錢。沒登入時，中度和高度整理會先改用輕度，會議重點整理不能用，文字紀錄只看得到最新 3 則；舊的不會刪，登入就全部出現。左下角多了「寫回饋」，登入後可以直接回報問題、看回覆。</p></li>
         <li><span class="ver">Windows 1.0<small>2026-12-26</small></span><p>Windows 版第一版。聽寫、字典、片段、風格、AI 整理、雲端備援都跟 Mac 版一樣；會議記錄還沒有。</p></li>
         <li><span class="ver">1.2<small>2026-12-26</small></span><p>更新後第一次打開，會請你選「用 Google 登入」或「訪客模式」，登入不用錢。沒登入也能說話、貼上、錄會議，但中度和高度整理會先改用輕度，會議重點整理不能用，文字紀錄只看得到最新 3 則；舊的不會刪，登入就全部出現。左下角多了「寫回饋」，登入後可以直接回報問題、看回覆。刪掉一句紀錄、字典或片段，10 秒內可以按「復原」。</p></li>
@@ -744,7 +748,7 @@ footer .wrap { width: auto; margin: 0; padding: 0 clamp(20px, 3vw, 48px); }
           下載 Windows 版
         </a>
       </div>
-      <p class="meta">Mac 版 <b>1.2</b>・Apple 晶片 Mac（M1 以後）・<span class="nw">macOS 15</span> 以上<br>Windows 版 <b>1.2</b>・64 位元 Windows 10 或 11</p>
+      <p class="meta">Mac 版 <b>1.3</b>・Apple 晶片 Mac（M1 以後）・<span class="nw">macOS 15</span> 以上<br>Windows 版 <b>1.2</b>・64 位元 Windows 10 或 11</p>
       <div class="phone-note only-touch">手機上沒辦法裝。請用 Mac 或 Windows 電腦打開這個網址下載。<br><button type="button" data-copy>複製網址</button></div>
     </div>
   </section>
