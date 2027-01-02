@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MaxVox：按住說話，放開就貼上文字（Mac、Windows）</title>
-<meta name="description" content="MaxVox 是 Mac 和 Windows 上的語音輸入 app。按住一個鍵說話，放開就把繁體中文貼到游標所在的地方。辨識在你自己的電腦上跑，錄音不上傳。">
+<title>MaxVox：Mac、Windows 語音輸入與會議逐字稿軟體</title>
+<meta name="description" content="MaxVox 是 Mac 和 Windows 上的語音輸入軟體。按住一個鍵說話，放開就把繁體中文貼到游標所在的地方，也能錄會議轉成逐字稿。辨識在自己的電腦上跑，錄音不上傳。">
 <link rel="canonical" href="https://max-aiutopia.github.io/maxvox/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MaxVox">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:url" content="https://max-aiutopia.github.io/maxvox/">
-<meta property="og:title" content="MaxVox：按住說話，放開就貼上文字（Mac、Windows）">
-<meta property="og:description" content="MaxVox 是 Mac 和 Windows 上的語音輸入 app。按住一個鍵說話，放開就把繁體中文貼到游標所在的地方。辨識在你自己的電腦上跑，錄音不上傳。">
+<meta property="og:title" content="MaxVox：Mac、Windows 語音輸入與會議逐字稿軟體">
+<meta property="og:description" content="MaxVox 是 Mac 和 Windows 上的語音輸入軟體。按住一個鍵說話，放開就把繁體中文貼到游標所在的地方，也能錄會議轉成逐字稿。辨識在自己的電腦上跑，錄音不上傳。">
 <meta name="theme-color" content="#FAFBF6">
 <link rel="icon" href="assets/favicon.svg?v=1ae0f970" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -222,6 +222,8 @@ code { font: 400 .86em/1.5 ui-monospace, "SF Mono", Menlo, monospace; background
 .close .phone-note { max-width: 26em; margin-inline: auto; }
 footer { border-top: 1px solid var(--grid); padding: 28px 0 40px; font-size: 14px; color: var(--ink-2); }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+footer nav { flex: 0 0 100%; display: flex; flex-wrap: wrap; gap: 0 24px; }
+footer nav a { padding: 6px 0; }
 
 /* 平板 */
 @media (max-width: 1080px) {
@@ -764,6 +766,7 @@ footer .wrap { width: auto; margin: 0; padding: 0 clamp(20px, 3vw, 48px); }
 
 <footer>
   <div class="wrap">
+    <nav aria-label="說明文章"><a href="mac-voice-typing.html">Mac 語音輸入怎麼用</a><a href="windows-voice-typing.html">Windows 語音輸入怎麼用</a><a href="google-meet-transcript.html">Google Meet 逐字稿怎麼做</a></nav>
     <span>maxstudio 製作。</span>
     <span><a href="https://github.com/Max-aiutopia/maxvox/releases">所有版本的安裝檔</a></span>
   </div>

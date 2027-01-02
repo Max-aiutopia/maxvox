@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Meet 逐字稿怎麼做：中文轉錄、錄音轉文字｜MaxVox</title>
+<meta name="description" content="Google Meet 內建轉錄支援繁體中文，但要特定的 Workspace 方案。用免費帳號、或你不是主辦人，可以在自己的電腦錄音，再轉成繁體中文逐字稿。兩種做法的步驟和限制都在這頁。">
+<link rel="canonical" href="https://max-aiutopia.github.io/maxvox/google-meet-transcript.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MaxVox">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:url" content="https://max-aiutopia.github.io/maxvox/google-meet-transcript.html">
+<meta property="og:title" content="Google Meet 逐字稿怎麼做：中文轉錄、錄音轉文字｜MaxVox">
+<meta property="og:description" content="Google Meet 內建轉錄支援繁體中文，但要特定的 Workspace 方案。用免費帳號、或你不是主辦人，可以在自己的電腦錄音，再轉成繁體中文逐字稿。兩種做法的步驟和限制都在這頁。">
+<meta name="theme-color" content="#FAFBF6">
+<link rel="icon" href="assets/favicon.svg?v=1ae0f970" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --paper: #FAFBF6;
+  --sheet: #F3F6EE;
+  --green: #2F7A57;
+  --green-deep: #215A41;
+  --grid: rgba(47, 122, 87, .30);
+  --grid-strong: rgba(47, 122, 87, .62);
+  --ink: #16211B;
+  --ink-2: #4A5D53;
+  --red: #C2362B;
+  --on-green: #F2F6EF;
+  --on-green-2: #C4DACD;
+  --cell: 40px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --display: "Noto Sans TC", "PingFang TC", "Heiti TC", sans-serif;
+  --body: "Noto Sans TC", "PingFang TC", "Heiti TC", sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scrollbar-color: var(--grid-strong) var(--paper); }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 17px/1.8 var(--body);
+  font-variant-numeric: tabular-nums;
+  line-break: strict;
+  caret-color: var(--green);
+  overflow-x: hidden;
+}
+::selection { background: rgba(47, 122, 87, .22); color: var(--ink); }
+a { color: var(--green-deep); text-underline-offset: .22em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 6px; }
+img { max-width: 100%; display: block; }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.25; margin: 0; text-wrap: balance; letter-spacing: .01em; }
+p { margin: 0; text-wrap: pretty; }
+.ph { display: inline-block; }   /* 一小句一塊，換行只換在標點後面；Safari 也一樣 */
+h1, h2, h3, p, dt, dd, li, summary, figcaption { word-break: keep-all; overflow-wrap: anywhere; }
+.wrap { width: min(1180px, 100% - 32px); margin-inline: auto; }
+.svg-ico { width: 20px; height: 20px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* 頁首 */
+.top { position: sticky; top: 0; z-index: 10; background: rgba(250, 251, 246, .9); backdrop-filter: saturate(1.2) blur(10px); -webkit-backdrop-filter: saturate(1.2) blur(10px); border-bottom: 1px solid var(--grid); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-family: var(--display); font-weight: 700; font-size: 20px; }
+.brand-mark { width: 30px; height: 30px; display: grid; place-items: center; border: 1.5px solid var(--green); color: var(--green); font-size: 18px; line-height: 1; background: linear-gradient(var(--grid), var(--grid)) center / 1px 100% no-repeat, linear-gradient(var(--grid), var(--grid)) center / 100% 1px no-repeat; }
+.brand small { font-family: var(--body); font-weight: 500; font-size: 13px; color: var(--ink-2); margin-left: 2px; }
+.top-cta { font-size: 15px; padding: 8px 14px; }
+
+/* 按鈕 */
+.btn { display: inline-flex; align-items: center; gap: 10px; border: 0; border-radius: 10px; background: var(--green); color: var(--on-green); font: 700 18px/1 var(--body); padding: 17px 24px 17px 20px; text-decoration: none; cursor: pointer; box-shadow: 0 1px 0 rgba(255,255,255,.18) inset, 0 8px 20px -10px rgba(33, 90, 65, .7); transition: transform 160ms var(--ease-out), background-color 160ms ease; }
+.btn:hover { background: var(--green-deep); text-decoration: none; }
+.btn:active { transform: scale(0.97); }
+.btn-ghost { background: transparent; color: var(--green-deep); box-shadow: inset 0 0 0 1.5px var(--grid-strong); }
+.btn-ghost:hover { background: rgba(47,122,87,.08); }
+.meta { margin-top: 14px; font-size: 14px; color: var(--ink-2); }
+.meta b { color: var(--ink); font-weight: 500; }
+.only-touch { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  .only-touch { display: block; }
+}
+.phone-note { margin-top: 14px; padding: 12px 14px; border: 1px dashed var(--grid-strong); border-radius: 10px; font-size: 14px; color: var(--ink-2); }
+.phone-note button { margin-top: 8px; font: 500 14px/1 var(--body); color: var(--green-deep); background: none; border: 1.5px solid var(--grid-strong); border-radius: 8px; padding: 8px 12px; cursor: pointer; }
+
+/* 首屏 */
+.hero { padding: 64px 0 56px; }
+.hero .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.hero h1 { font-size: clamp(42px, 5.6vw, 76px); line-height: 1.14; letter-spacing: 0; }
+.hero h1 .br { display: block; }
+.lede { margin-top: 22px; font-size: 19px; color: var(--ink-2); max-width: 26em; }
+.actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+/* 示範：稿紙 */
+.demo { position: relative; background: var(--sheet); border: 2px solid var(--green); border-radius: 4px; padding: 22px 22px 20px; box-shadow: 0 30px 60px -38px rgba(22, 33, 27, .45); }
+.demo::before { content: ""; position: absolute; inset: 6px; border: 1px solid var(--grid); pointer-events: none; }
+.demo-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 36px; position: relative; }
+.levels { display: inline-flex; border: 1.5px solid var(--grid-strong); border-radius: 999px; padding: 2px; background: var(--paper); }
+.levels button { font: 500 14px/1 var(--body); color: var(--ink-2); background: none; border: 0; border-radius: 999px; padding: 8px 14px; cursor: pointer; transition: background-color 160ms ease, color 160ms ease; }
+.levels button[aria-pressed="true"] { background: var(--green); color: var(--on-green); }
+.status { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink-2); }
+.rec-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--grid-strong); transition: background-color 160ms ease; }
+.wave { display: inline-flex; align-items: center; gap: 3px; height: 18px; }
+.wave i { width: 3px; height: 100%; border-radius: 2px; background: var(--red); transform: scaleY(.18); transform-origin: center; opacity: 0; transition: opacity 160ms ease; }
+.demo[data-state="rec"] .rec-dot { background: var(--red); }
+.demo[data-state="rec"] .wave i { opacity: 1; animation: wave 900ms var(--ease-in-out) infinite alternate; }
+.wave i:nth-child(2n) { animation-delay: -300ms !important; }
+.wave i:nth-child(3n) { animation-delay: -600ms !important; }
+.wave i:nth-child(5n) { animation-delay: -150ms !important; }
+@keyframes wave { 0% { transform: scaleY(.2); } 100% { transform: scaleY(1); } }
+.heard { position: relative; margin: 16px 0 14px; min-height: 2.2em; font-size: 16px; color: var(--ink-2); }
+.heard-label { font-size: 12px; letter-spacing: .08em; color: var(--green); display: block; line-height: 1.4; margin-bottom: 2px; }
+.heard .seg { position: relative; transition: color 200ms ease, opacity 300ms ease; }
+.heard .seg.cut { color: var(--red); }
+.heard .seg.cut::after { content: ""; position: absolute; left: -1px; right: -1px; top: 54%; height: 2px; background: var(--red); clip-path: inset(0 100% 0 0); animation: strike 380ms var(--ease-out) forwards; }
+@keyframes strike { to { clip-path: inset(0 0 0 0); } }
+.sheet { position: relative; display: grid; gap: 7px; }
+.row { display: grid; grid-template-columns: repeat(12, var(--cell)); width: max-content; max-width: 100%; border: 1.5px solid var(--grid-strong); background: var(--paper); }
+.cell { width: var(--cell); height: var(--cell); display: grid; place-items: center; border-right: 1px solid var(--grid); font-family: var(--display); font-size: calc(var(--cell) * .6); line-height: 1; color: var(--ink); }
+.cell:last-child { border-right: 0; }
+.cell span { display: block; opacity: 0; transform: translateY(4px); filter: blur(3px); transition: opacity 260ms var(--ease-out), transform 260ms var(--ease-out), filter 260ms var(--ease-out); }
+.cell span.on { opacity: 1; transform: none; filter: none; }
+.demo-foot { display: flex; align-items: center; gap: 20px; margin-top: 22px; position: relative; }
+.key { position: relative; flex: none; width: 128px; height: 92px; padding: 0; border: 0; background: none; cursor: pointer; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+.key-base { position: absolute; inset: 8px 0 0; border-radius: 14px; background: linear-gradient(#C9CFC7, #B6BDB4); }
+.key-top { position: absolute; inset: 0 0 8px; border-radius: 13px; background: linear-gradient(180deg, #FFFFFF 0%, #F2F4EF 100%); box-shadow: inset 0 0 0 1px #D2D8CF, inset 0 -3px 0 rgba(0,0,0,.04); transition: transform 120ms var(--ease-out); display: block; }
+.key-top .glyph { position: absolute; top: 12px; right: 14px; font: 400 20px/1 var(--body); color: var(--ink-2); }
+.key-top .legend { position: absolute; left: 14px; bottom: 11px; font: 500 15px/1 var(--body); color: var(--ink-2); letter-spacing: .02em; }
+.key[data-down="true"] .key-top, .key:active .key-top { transform: translateY(6px); }
+.key-hint { font-size: 15px; color: var(--ink-2); line-height: 1.6; }
+.key-hint strong { color: var(--ink); font-weight: 500; }
+.only-mac { display: inline; }
+@media (hover: none) and (pointer: coarse) { .only-mac { display: none; } }
+.demo-note { margin-top: 16px; font-size: 13px; color: var(--ink-2); position: relative; }
+
+/* 區塊共用 */
+.section { padding: 96px 0; border-top: 1px solid var(--grid); }
+.section h2 { font-size: clamp(30px, 3.4vw, 46px); }
+.section .intro { margin-top: 18px; font-size: 18px; color: var(--ink-2); max-width: 34em; }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+
+/* 本機辨識：規格表 */
+.ledger { margin: 0; border: 2px solid var(--green); background: var(--paper); }
+.ledger div { display: grid; grid-template-columns: 8.5em 1fr; border-bottom: 1px solid var(--grid); }
+.ledger div:last-child { border-bottom: 0; }
+.ledger dt { padding: 14px 16px; font-family: var(--display); font-weight: 700; font-size: 18px; color: var(--green-deep); border-right: 1px solid var(--grid); }
+.ledger dd { margin: 0; padding: 14px 16px; }
+.ledger dd small { display: block; font-size: 13px; color: var(--ink-2); line-height: 1.5; margin-top: 2px; }
+
+/* 繁中：校對 */
+.proofs { display: grid; gap: 14px; margin-top: 8px; }
+.proof { display: grid; grid-template-columns: minmax(0, .85fr) 36px minmax(0, 1.25fr); align-items: center; gap: 12px; padding: 16px 18px; background: var(--sheet); border: 1px solid var(--grid); }
+.proof .from { font-size: 20px; color: var(--ink-2); }
+.proof .from s { text-decoration-color: var(--red); text-decoration-thickness: 2px; color: var(--red); }
+.proof .to { font-family: var(--display); font-size: 23px; color: var(--ink); }
+.proof .to mark { background: none; color: inherit; box-shadow: inset 0 -.42em 0 rgba(47, 122, 87, .18); }
+.proof svg { width: 28px; height: 28px; stroke: var(--green); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.proof .what { grid-column: 1 / -1; font-size: 13px; color: var(--ink-2); margin-top: -4px; }
+
+/* 實際畫面 */
+.shots { margin-top: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.shot { margin: 0; }
+.shot-wide { margin-top: 48px; max-width: 900px; margin-inline: auto; }
+.shot a { display: block; border-radius: 12px; }
+.shot img { width: 100%; height: auto; border-radius: 12px; box-shadow: 0 2px 4px rgba(22,33,27,.10), 0 28px 50px -30px rgba(22, 33, 27, .55); background: #1E1E1E; }
+.shot figcaption { margin-top: 14px; font-size: 15px; color: var(--ink-2); }
+.shot figcaption b { color: var(--ink); font-weight: 700; font-family: var(--display); font-size: 18px; margin-right: 6px; }
+
+/* 功能 */
+.features { margin: 48px 0 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 64px; }
+.features div { padding: 22px 0; border-top: 1px solid var(--grid); display: grid; grid-template-columns: 10.5em 1fr; gap: 16px; }
+.features dt { font-family: var(--display); font-weight: 700; font-size: 20px; line-height: 1.4; }
+.features dd { margin: 0; color: var(--ink-2); }
+kbd { font: 500 .88em/1 var(--body); padding: 2px 6px; border: 1px solid var(--grid-strong); border-bottom-width: 2px; border-radius: 5px; background: var(--paper); color: var(--ink); white-space: nowrap; }
+
+/* 三步驟 */
+.steps { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.steps li { display: grid; grid-template-columns: 64px 1fr; gap: 18px; align-items: start; }
+.num { width: 64px; height: 64px; display: grid; place-items: center; border: 2px solid var(--green); font-family: var(--display); font-weight: 700; font-size: 36px; color: var(--green-deep); background: linear-gradient(var(--grid), var(--grid)) center / 1px 100% no-repeat, linear-gradient(var(--grid), var(--grid)) center / 100% 1px no-repeat, var(--paper); }
+.steps h3 { font-size: 22px; margin-top: 4px; }
+.steps p { margin-top: 6px; color: var(--ink-2); font-size: 16px; }
+
+/* 隱私：綠底 */
+.privacy { background: var(--green-deep); color: var(--on-green); border-top: 0; }
+.privacy h2 { color: var(--on-green); }
+.privacy .intro { color: var(--on-green-2); }
+.privacy ul { list-style: none; margin: 40px 0 0; padding: 0; display: grid; gap: 0; max-width: 52em; }
+.privacy li { display: grid; grid-template-columns: 28px 1fr; gap: 14px; padding: 18px 0; border-top: 1px solid rgba(242, 246, 239, .22); font-size: 17px; }
+.privacy li svg { width: 22px; height: 22px; margin-top: 4px; stroke: var(--on-green); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.privacy li.out svg { stroke: #F3C4BE; }
+.privacy li span { color: var(--on-green); }
+.privacy li em { font-style: normal; color: var(--on-green-2); }
+.privacy ::selection { background: rgba(242,246,239,.3); color: #fff; }
+.privacy :focus-visible { outline-color: var(--on-green); }
+
+/* 常見問題 */
+.faq { margin-top: 40px; max-width: 52em; }
+.faq details { border-top: 1px solid var(--grid); }
+.faq details:last-child { border-bottom: 1px solid var(--grid); }
+.faq summary { list-style: none; cursor: pointer; padding: 20px 40px 20px 0; position: relative; font-family: var(--display); font-weight: 700; font-size: 21px; line-height: 1.45; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; position: absolute; right: 6px; top: 50%; width: 12px; height: 12px; border-right: 2px solid var(--green); border-bottom: 2px solid var(--green); transform: translateY(-70%) rotate(45deg); transition: transform 200ms var(--ease-out); }
+.faq details[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
+.faq details p { padding: 0 40px 22px 0; color: var(--ink-2); }
+.nw { white-space: nowrap; }
+code { font: 400 .86em/1.5 ui-monospace, "SF Mono", Menlo, monospace; background: var(--sheet); border: 1px solid var(--grid); padding: 1px 6px; border-radius: 5px; word-break: break-all; }
+
+/* 版本紀錄 */
+.log { list-style: none; margin: 36px 0 0; padding: 0; max-width: 52em; }
+.log li { display: grid; grid-template-columns: 7em 1fr; gap: 20px; padding: 16px 0; border-top: 1px solid var(--grid); }
+.log li:first-child .ver { color: var(--green-deep); }
+.log .ver { font-family: var(--display); font-weight: 700; font-size: 20px; line-height: 1.5; }
+.log .ver small { display: block; font-family: var(--body); font-weight: 400; font-size: 13px; color: var(--ink-2); }
+.log p { color: var(--ink-2); }
+
+/* 收尾 */
+.close { padding: 104px 0 88px; text-align: center; border-top: 1px solid var(--grid); }
+.close h2 { font-size: clamp(34px, 4.4vw, 58px); }
+.close .actions { justify-content: center; }
+.close .meta { margin-top: 16px; }
+.close .phone-note { max-width: 26em; margin-inline: auto; }
+footer { border-top: 1px solid var(--grid); padding: 28px 0 40px; font-size: 14px; color: var(--ink-2); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+footer nav { flex: 0 0 100%; display: flex; flex-wrap: wrap; gap: 0 24px; }
+footer nav a { padding: 6px 0; }
+
+/* 平板 */
+@media (max-width: 1080px) {
+  .hero .wrap { grid-template-columns: 1fr; gap: 44px; }
+  .hero h1 .br { display: inline; }
+  .demo { max-width: 600px; }
+  .split { grid-template-columns: 1fr; gap: 40px; }
+  .features { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr; gap: 26px; max-width: 40em; }
+}
+/* 手機 */
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  :root { --cell: 25px; }
+  .hero { padding: 36px 0 40px; }
+  .lede { font-size: 17px; }
+  .btn { font-size: 17px; padding: 15px 20px 15px 18px; }
+  .top-cta { display: none; }
+  .demo { padding: 16px 14px 16px; }
+  .demo-foot { gap: 14px; }
+  .key { width: 104px; height: 80px; }
+  .key-hint { font-size: 14px; }
+  .section { padding: 64px 0; }
+  .shots { grid-template-columns: 1fr; gap: 32px; margin-top: 32px; }
+  .features div { grid-template-columns: 1fr; gap: 4px; padding: 18px 0; }
+  .ledger div { grid-template-columns: 7.6em 1fr; }
+  .faq details p { padding-right: 0; }
+  .ledger dt { font-size: 16px; padding: 12px; }
+  .ledger dd { padding: 12px; }
+  .proof { grid-template-columns: 1fr; gap: 4px; }
+  .proof svg { transform: rotate(90deg); width: 22px; height: 22px; }
+  .log li { grid-template-columns: 1fr; gap: 2px; }
+  .faq summary { font-size: 19px; }
+  .close { padding: 72px 0 64px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cell span { transform: none; filter: none; transition: opacity 200ms ease; }
+  .demo[data-state="rec"] .wave i { animation: none; transform: scaleY(.6); }
+  .heard .seg.cut::after { animation: none; clip-path: none; }
+  .key-top, .btn, .faq summary::after { transition: none; }
+}
+.os { margin-top: 40px; font-size: 18px; color: var(--green-deep); }
+.os + .steps { margin-top: 18px; }
+.feedback-lead { margin-top: 18px; max-width: 40em; color: var(--ink-2); }
+.feedback-btn { padding-left: 24px; }
+</style>
+<style>
+:root { --side: 0px; }
+.a-main { width: min(760px, 100% - 32px); margin-inline: auto; padding: 48px 0 72px; }
+.a-main p, .a-main li, .a-main figcaption, .cmp td { word-break: normal; line-break: strict; text-wrap: pretty; }
+.a-main h1 { font-size: clamp(30px, 4.4vw, 46px); line-height: 1.25; }
+.a-main .lede { max-width: none; }
+.a-main h2 { font-size: clamp(23px, 2.6vw, 29px); line-height: 1.35; margin: 52px 0 14px; }
+.a-main p { margin-top: 12px; color: var(--ink-2); font-size: 17px; line-height: 1.8; }
+.a-main p.lede { font-size: 19px; }
+.a-main ol, .a-main ul { margin: 14px 0 0; padding-left: 1.5em; color: var(--ink-2); font-size: 17px; line-height: 1.8; }
+.a-main li { margin-top: 8px; padding-left: 4px; }
+.a-main li::marker { color: var(--green); font-weight: 700; }
+.a-main b { color: var(--ink); }
+.a-main figure { margin: 26px 0 0; }
+.a-main figure img { width: 100%; height: auto; border: 1px solid var(--grid); border-radius: 8px; display: block; }
+.a-main figcaption, .a-src { margin-top: 10px; font-size: 14px; color: var(--ink-2); }
+.cmp { width: 100%; margin-top: 18px; border-collapse: collapse; border: 2px solid var(--green); background: var(--paper); font-size: 16px; line-height: 1.65; }
+.cmp th, .cmp td { text-align: left; vertical-align: top; padding: 13px 15px; border-bottom: 1px solid var(--grid); }
+.cmp thead th { background: var(--sheet); font-weight: 700; }
+.cmp tbody th { width: 8.2em; font-weight: 700; }
+.cmp td { color: var(--ink-2); width: 41%; }
+.a-dl { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px; }
+.a-main .faq { margin-top: 18px; }
+.a-main .faq summary { font-size: 18px; }
+.a-more { margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--grid); }
+.a-more a { display: block; padding: 8px 0; font-weight: 700; }
+.a-src a { color: inherit; }
+@media (max-width: 620px) {
+  .cmp thead { display: none; }
+  .cmp, .cmp tbody, .cmp tr, .cmp th, .cmp td { display: block; width: auto !important; }
+  .cmp tr { padding: 14px; border-bottom: 1px solid var(--grid); }
+  .cmp tr:last-child { border-bottom: 0; }
+  .cmp th, .cmp td { border: 0; padding: 0; }
+  .cmp td { margin-top: 8px; }
+  .cmp td::before { content: attr(data-h); display: block; font-size: 13px; font-weight: 700; color: var(--green-deep); }
+  .a-dl .btn { width: 100%; justify-content: center; }
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="./" aria-label="回 MaxVox 首頁">MaxVox</a><a class="btn top-cta" href="./#download">下載</a></div></header>
+<main class="a-main">
+<h1>Google Meet 逐字稿怎麼做</h1>
+<p class="lede">Google Meet 內建的轉錄支援繁體中文，但要特定的 Workspace 方案，而且你要有權限開。用免費個人帳號，或你不是主辦人，可以在自己的電腦錄下會議的聲音，再轉成逐字稿。</p>
+<h2>先看你是哪種帳號</h2>
+<ul><li><b>公司或學校的 Workspace 帳號，會議裡找得到「轉錄」</b>：看做法一，用內建的就夠了。</li><li><b>免費的個人帳號</b>：Google 列出的方案裡沒有它，看做法二。</li><li><b>你不是主辦人，開不了轉錄</b>：可以請主辦人開，或看做法二。</li></ul>
+<h2>做法一：用 Google Meet 內建的轉錄</h2>
+<p>Google 列出有這功能的方案：Google Workspace 的 Business Standard、Business Plus、Enterprise Starter／Standard／Plus、Teaching and Learning Upgrade、Education Plus，還有 Workspace Individual。要用電腦或 Android 裝置開。「主辦人管理」開著時，只有主辦人和共同主辦人能開；關著時，主辦人網域裡的人都能開。</p>
+<ol><li>用電腦或 Android 裝置進入 Google Meet 會議。</li><li>點畫面上的「會議工具」，再選「轉錄」。</li><li>按「開始語音轉錄」，再按「開始」。</li></ol>
+<p>轉錄進行時，畫面右上角會出現「擷取中」，會議裡所有人都看得到。逐字稿只會記講出來的話，聊天訊息不會進去。會議結束後，檔案會存到主辦人的 Google 雲端硬碟「Google Meet」資料夾，系統也會用 Email 把連結寄給主辦人、共同主辦人和打開轉錄的人。</p>
+<h2>做法二：在自己的電腦錄，再轉成逐字稿</h2>
+<p>MaxVox 會錄下這台電腦正在播的聲音加上你的麥克風，所以免費 Google 帳號也能錄，也不必是主辦人。錄完在同一台電腦上轉成台灣繁體的逐字稿，錄音和逐字稿都不上傳。目前免費，可以不註冊。Mac 要 M1 以後、macOS 15 以上，Windows 要 64 位元的 10 或 11。</p>
+<ol><li>先裝好 MaxVox。Mac 第一次錄的時候，系統會問要不要錄系統聲音，要按允許。</li><li>開始錄之前，先跟對方說。MaxVox 不會幫你通知。</li><li>進會議後按 <kbd>⌃⌥M</kbd>（Windows 按 <kbd>Alt+Shift+M</kbd>）開始錄音，也可以在「會議」頁按「開始記錄會議」。</li><li>開完會再按一次就結束，接著會自動轉成逐字稿。</li><li>到「會議」頁打開逐字稿，可以點時間重播、搜尋，或匯出 Markdown。</li></ol>
+<div class="a-dl"><a class="btn" href="https://github.com/Max-aiutopia/maxvox/releases/latest/download/MaxVox.zip">下載 Mac 版</a><a class="btn btn-ghost" href="https://github.com/Max-aiutopia/maxvox/releases/download/windows-v1.2.0/MaxVox-Setup-1.2.0.exe">下載 Windows 版</a><a class="btn btn-ghost" href="guide.html">看使用導覽</a></div>
+<figure><img src="assets/screens/meeting.webp?v=1ae0f970" width="1040" height="760" loading="lazy" alt="MaxVox 的「會議」頁：左邊清單，右邊逐字稿。示範用的會議，不是真的對話。"><figcaption>MaxVox 的「會議」頁：左邊清單，右邊逐字稿。示範用的會議，不是真的對話。</figcaption></figure>
+<p>這個做法有限制：逐字稿只標「我」和「對方」，對方有好幾個人時不會分是誰。只錄聲音，不錄畫面。Windows 電腦沒有 NVIDIA 顯示卡的話，一小時的會議大約要轉一小時。</p>
+<h2>兩種做法差在哪</h2>
+<table class="cmp"><thead><tr><th></th><th scope="col">Google Meet 內建</th><th scope="col">MaxVox 在電腦錄</th></tr></thead><tbody><tr><th scope="row">帳號</th><td data-h="Google Meet 內建">特定的 Workspace 方案，或 Workspace Individual</td><td data-h="MaxVox 在電腦錄">不限，免費個人帳號也能用</td></tr><tr><th scope="row">誰可以開</th><td data-h="Google Meet 內建">主辦人、共同主辦人；「主辦人管理」關著時，主辦人網域裡的人也能開</td><td data-h="MaxVox 在電腦錄">你自己，不必是主辦人</td></tr><tr><th scope="row">中文</th><td data-h="Google Meet 內建">支援中文（簡體、繁體）</td><td data-h="MaxVox 在電腦錄">轉成台灣繁體中文</td></tr><tr><th scope="row">存在哪裡</th><td data-h="Google Meet 內建">主辦人的 Google 雲端硬碟「Google Meet」資料夾</td><td data-h="MaxVox 在電腦錄">你自己的電腦，錄音與逐字稿都不上傳</td></tr><tr><th scope="row">會不會通知與會者</th><td data-h="Google Meet 內建">會，右上角顯示「擷取中」</td><td data-h="MaxVox 在電腦錄">不會，開始前要自己先跟對方說</td></tr><tr><th scope="row">分得出誰講的</th><td data-h="Google Meet 內建">Google 說明頁沒寫</td><td data-h="MaxVox 在電腦錄">只分「我」和「對方」，對方多人時不分</td></tr><tr><th scope="row">費用</th><td data-h="Google Meet 內建">包在上面那些方案裡</td><td data-h="MaxVox 在電腦錄">目前免費，可以不註冊</td></tr></tbody></table>
+<h2>想知道每句是誰講的</h2>
+<p>可以用 MaxVox 的「會議記錄員」，派機器人進 Google Meet、Zoom 或 Teams 錄影，你不在會議裡也能錄，逐字稿會標出與會者的名字。要用自己的 Recall.ai 帳號，註冊要公司信箱，每小時 US$0.50，前 5 小時免費。錄影會先存在 Recall 的伺服器，MaxVox 抓回來後就請它刪掉。目前 Mac 版先有，Windows 版要等 1.3，現在是 1.2。</p>
+<h2>Zoom、Teams、LINE 通話呢</h2>
+<p>Zoom 內建的轉錄要 Pro、Business、Education 或 Enterprise 帳號，還要打開雲端錄影和音訊轉錄，支援語言裡的中文只列簡體。要繁體中文，或要錄 Teams、LINE 通話，可以照做法二在自己的電腦錄。</p>
+<h2>常見問題</h2><div class="faq"><details><summary>免費的 Google 帳號能有逐字稿嗎？</summary><p>Google 列出的方案裡沒有免費個人帳號。可以改用做法二，在自己的電腦錄音，再轉成逐字稿。</p></details><details><summary>Google Meet 逐字稿支援繁體中文嗎？</summary><p>支援，語言清單裡有簡體和繁體中文。用 MaxVox 錄的，轉出來是台灣繁體。</p></details><details><summary>錄音要先跟對方說嗎？</summary><p>要。內建的轉錄會在畫面上顯示「擷取中」，MaxVox 在電腦上錄不會通知對方，要你自己先說。</p></details><details><summary>可以自動整理重點嗎？</summary><p>可以，這是選用的。登入 MaxVox 後貼上自己的 Claude API 金鑰，它會把文字逐字稿送給 Claude 整理，錄音不送。一小時的會議約 US$0.05 到 0.1，費用付給 Anthropic。</p></details></div>
+<nav class="a-more" aria-label="其他說明"><a href="mac-voice-typing.html">Mac 語音輸入怎麼用</a><a href="windows-voice-typing.html">Windows 語音輸入怎麼用</a><a href="./">MaxVox 首頁</a></nav>
+<p class="a-src">系統設定的位置查自官方說明（2027-01-02）：<a href="https://support.google.com/meet/answer/12849897?hl=zh-Hant" rel="noopener">Google：使用 Google Meet 語音轉錄</a>、<a href="https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0064927" rel="noopener">Zoom：雲端錄影的音訊轉錄（英文）</a>。系統更新後可能會換位置。</p>
+</main>
+<footer><div class="wrap"><span>maxstudio 製作。</span><span><a href="./">回 MaxVox 首頁</a></span></div></footer>
+</body>
+</html>

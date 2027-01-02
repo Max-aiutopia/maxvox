@@ -222,6 +222,8 @@ code { font: 400 .86em/1.5 ui-monospace, "SF Mono", Menlo, monospace; background
 .close .phone-note { max-width: 26em; margin-inline: auto; }
 footer { border-top: 1px solid var(--grid); padding: 28px 0 40px; font-size: 14px; color: var(--ink-2); }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+footer nav { flex: 0 0 100%; display: flex; flex-wrap: wrap; gap: 0 24px; }
+footer nav a { padding: 6px 0; }
 
 /* 平板 */
 @media (max-width: 1080px) {
@@ -375,6 +377,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
 
 <footer>
   <div class="wrap">
+    <nav aria-label="說明文章"><a href="mac-voice-typing.html">Mac 語音輸入怎麼用</a><a href="windows-voice-typing.html">Windows 語音輸入怎麼用</a><a href="google-meet-transcript.html">Google Meet 逐字稿怎麼做</a></nav>
     <span>maxstudio 製作。</span>
     <span><a href="./">回 MaxVox 首頁</a></span>
   </div>
